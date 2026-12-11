@@ -1,0 +1,9 @@
+# Diese Dateien gehören nicht ins Release-Zip (git archive), das Studierende auf Overleaf hochladen
+/.github export-ignore
+/scripts export-ignore
+/.gitattributes export-ignore
+
+* text=auto eol=lf
+*.jpg binary
+*.png binary
+*.pdf binary
