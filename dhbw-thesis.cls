@@ -143,7 +143,7 @@
     \else
       \dhbw@ifequal{\dhbw@markdownmode}{auto}%
         {\ClassWarningNoLine{dhbw-thesis}{Markdown-Dateien werden übersprungen. Mit pdfLaTeX braucht das Paket markdown Shell-Escape (-shell-escape), mit LuaLaTeX nicht}}%
-        {\ClassError{dhbw-thesis}{Option markdown=true braucht LuaLaTeX oder pdfLaTeX mit -shell-escape}{Kompiliert mit LuaLaTeX (latexmk -lualatex) oder aktiviert Shell-Escape. Auf Overleaf ist Shell-Escape aktiv.}}%
+        {\ClassError{dhbw-thesis}{Option markdown=true braucht LuaLaTeX oder pdfLaTeX mit -shell-escape}{Kompiliert mit LuaLaTeX (latexmk ohne -pdf) oder aktiviert Shell-Escape. Auf Overleaf ist Shell-Escape aktiv.}}%
     \fi
   \fi
 }

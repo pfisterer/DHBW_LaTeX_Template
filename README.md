@@ -1,6 +1,6 @@
 # LaTeX-Vorlage für wissenschaftliche Arbeiten an der DHBW
 
-Vorlage für Projektarbeiten, Studienarbeiten, Bachelor- und Masterarbeiten an der Dualen Hochschule Baden-Württemberg. Sie läuft auf Overleaf und lokal, mit pdfLaTeX und LuaLaTeX, auf Deutsch und Englisch.
+Vorlage für Projektarbeiten, Studienarbeiten, Bachelor- und Masterarbeiten an der Dualen Hochschule Baden-Württemberg. Sie läuft auf Overleaf und lokal, mit LuaLaTeX (Standard) oder pdfLaTeX, auf Deutsch und Englisch.
 
 > **Die Vorlage ist ein Muster, keine offizielle Vorgabe der DHBW.** Maßgeblich sind die Richtlinien eures Studiengangs und die Absprachen mit eurer Betreuung. Lest vor dem Einsatz den Abschnitt [Vor Verwendung prüfen](#vor-verwendung-prüfen).
 
@@ -12,24 +12,25 @@ Vorlage für Projektarbeiten, Studienarbeiten, Bachelor- und Masterarbeiten an d
 
 1. Ladet die Datei `dhbw-thesis-<version>.zip` aus den [Releases](https://github.com/pfisterer/DHBW_LaTeX_Template/releases) herunter (oder wählt die Vorlage in der Vorlagengalerie eurer Overleaf-Instanz, sofern dort angeboten).
 2. In Overleaf: *Neues Projekt* → *Projekt hochladen* → Zip-Datei auswählen.
-3. Kompilieren. Overleaf erkennt `main.tex` als Hauptdatei und führt `biber` automatisch aus.
+3. Im Menü (oben links) unter *Compiler* auf *LuaLaTeX* stellen. Ein hochgeladenes Zip startet auf Overleaf immer mit dem voreingestellten Compiler (meist pdfLaTeX); `latexmkrc` und Kommentare wie `% !TEX program` ändern daran nichts. Mit pdfLaTeX funktioniert die Vorlage auch.
+4. Kompilieren. Overleaf erkennt `main.tex` als Hauptdatei und führt `biber` automatisch aus.
 
-Für Markdown-Kapitel ohne Einschränkungen stellt ihr im Menü unter *Compiler* auf *LuaLaTeX* um (siehe [Markdown](#kapitel-in-markdown-optional)).
+Aus der Vorlagengalerie eurer Overleaf-Instanz erstellte Projekte sind bereits auf LuaLaTeX eingestellt.
 
 ### Lokal
 
 Ihr braucht eine aktuelle TeX-Distribution mit `latexmk` und `biber`: [TeX Live](https://tug.org/texlive/) (Linux, Windows), [MacTeX](https://tug.org/mactex/) (macOS) oder [MiKTeX](https://miktex.org/) (Windows).
 
 ```sh
-latexmk              # PDF mit pdfLaTeX (main.pdf)
-latexmk -lualatex    # PDF mit LuaLaTeX
+latexmk              # PDF mit LuaLaTeX (main.pdf)
+latexmk -pdf         # PDF mit pdfLaTeX
 latexmk -pvc         # bei jeder Änderung neu bauen
 latexmk -c           # Hilfsdateien löschen
 ```
 
 Die Einstellungen dafür stehen in `latexmkrc`.
 
-**VS Code:** Installiert die Erweiterung [LaTeX Workshop](https://marketplace.visualstudio.com/items?itemName=James-Yu.latex-workshop) und öffnet den Ordner. Das Rezept *latexmk* baut die Arbeit samt Literaturverzeichnis. **TeXstudio:** Stellt unter *Optionen → TeXstudio konfigurieren → Erzeugen* als Standard-Bibliographieprogramm `biber` ein, nicht `bibtex`.
+**VS Code:** Installiert die Erweiterung [LaTeX Workshop](https://marketplace.visualstudio.com/items?itemName=James-Yu.latex-workshop) und öffnet den Ordner. Wählt das Rezept *latexmk (lualatex)*; das voreingestellte Rezept *latexmk* übergibt `-pdf` und baut deshalb mit pdfLaTeX (geht auch). **TeXstudio:** Stellt unter *Optionen → TeXstudio konfigurieren → Erzeugen* als Standard-Bibliographieprogramm `biber` ein, nicht `bibtex`.
 
 ## Was ihr wo ändert
 
@@ -98,7 +99,7 @@ Kapitel können auch in Markdown geschrieben werden. Das Beispiel `chapters/03-m
 
 Dafür nutzt die Vorlage das LaTeX-Paket [markdown](https://ctan.org/pkg/markdown):
 
-- **LuaLaTeX:** funktioniert ohne weitere Einstellungen (empfohlen).
+- **LuaLaTeX:** funktioniert ohne weitere Einstellungen (Standard der Vorlage).
 - **pdfLaTeX:** braucht Shell-Escape (`latexmk -shell-escape`). Auf Overleaf ist Shell-Escape aktiv; lokal ohne Shell-Escape überspringt die Vorlage mit `markdown=auto` die Markdown-Dateien und schreibt eine Warnung ins Log.
 - Wer eigene Kapitel in Markdown schreibt, setzt `markdown=true`: Dann bricht das Kompilieren mit einer klaren Meldung ab, statt das Kapitel stillschweigend wegzulassen.
 
@@ -128,7 +129,7 @@ Die folgenden Punkte regeln die Richtlinien der DHBW bzw. eures Studiengangs. Di
 
 **Fragezeichen statt Nummern bei Verweisen.** Noch einmal kompilieren; `latexmk` macht das automatisch. Bleiben sie, ist das `\label` falsch geschrieben.
 
-**Das Markdown-Kapitel fehlt.** Mit pdfLaTeX ohne Shell-Escape wird es übersprungen. Kompiliert mit LuaLaTeX (`latexmk -lualatex`) oder mit `-shell-escape`.
+**Das Markdown-Kapitel fehlt.** Mit pdfLaTeX ohne Shell-Escape wird es übersprungen. Kompiliert mit LuaLaTeX (`latexmk`, auf Overleaf *Compiler: LuaLaTeX*) oder mit `-shell-escape`.
 
 **Ein Verzeichnis (z. B. Algorithmen) ist leer.** Löscht die entsprechende `\listof...`-Zeile in `main.tex`.
 
@@ -151,7 +152,8 @@ docker run --rm -v "$PWD":/repo -w /repo texlive/texlive:TL2025-historic scripts
 LaTeX template for project reports, student research projects, bachelor and master theses at the Baden-Wuerttemberg Cooperative State University (DHBW). It is a sample, not an official DHBW template: check the items listed under *Vor Verwendung prüfen* (declaration wording incl. AI tools, restriction notice, title page, logo, margins, font, line spacing, citation style, order of parts) against your programme's rules.
 
 - **Overleaf:** download `dhbw-thesis-<version>.zip` from the releases, then *New Project → Upload Project*. `main.tex` is the main file.
-- **Local:** `latexmk` (pdfLaTeX) or `latexmk -lualatex`; requires `biber`.
+- **Engine:** LuaLaTeX is the default (`latexmk`); pdfLaTeX works too (`latexmk -pdf`). On Overleaf, set *Menu → Compiler → LuaLaTeX* after uploading the zip; uploads always start with the instance's default compiler.
+- **Local:** `latexmk`; requires `biber`.
 - **Edit:** `metadata.tex` (title page data via `\dhbwset{...}`), `chapters/`, `bibliography.bib`, `frontmatter/`. Class options in the first line of `main.tex`: `lang=de|en`, `type=projektarbeit|studienarbeit|bachelorarbeit|masterarbeit`, `sperrvermerk=true|false`, `font=sans|serif`, `citestyle=...`, `autocite=inline|footnote`, `markdown=auto|true|false`, `index=true|false`.
 - **Markdown chapters** via `\dhbwmarkdown{file.md}` work with LuaLaTeX out of the box and with pdfLaTeX only with `-shell-escape` (enabled on Overleaf).
 - **License:** Apache 2.0 (see `LICENSE` and `NOTICE`); the DHBW logo is excluded.
