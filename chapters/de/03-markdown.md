@@ -28,4 +28,4 @@ def hallo(name: str) -> str:
 
 ## Grenzen
 
-Markdown eignet sich für Fließtext. Für Gleitobjekte mit eigenem Label, Formeln mit Nummer, Algorithmen oder genaue Platzierung bleibt LaTeX das bessere Werkzeug; ihr könnt Markdown- und LaTeX-Kapitel beliebig mischen.
+Markdown eignet sich für Fließtext. Für Gleitobjekte mit eigenem Label, Formeln mit Nummer, Algorithmen oder genaue Platzierung bleibt LaTeX das bessere Werkzeug; Markdown- und LaTeX-Kapitel lassen sich beliebig mischen.

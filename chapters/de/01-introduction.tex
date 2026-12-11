@@ -2,12 +2,12 @@
 \chapter{Einleitung}
 \label{chap:einleitung}
 
-Dieses Kapitel enthält die Einleitung eurer Arbeit. Typische Abschnitte sind Motivation, Problemstellung, Zielsetzung und der Aufbau der Arbeit. Die Beispielkapitel dieser Vorlage erklären nebenbei, wie ihr mit ihr arbeitet. Ersetzt sie nach und nach durch eure eigenen Inhalte.
+Dieses Kapitel enthält die Einleitung der Arbeit. Typische Abschnitte sind Motivation, Problemstellung, Zielsetzung und der Aufbau der Arbeit. Die Beispielkapitel dieser Vorlage erklären nebenbei, wie mit ihr gearbeitet wird. Sie werden nach und nach durch die eigenen Inhalte ersetzt.
 
 \section{Wie diese Vorlage aufgebaut ist}
 \label{sec:aufbau}
 
-Ihr arbeitet fast nur in wenigen Dateien (\autoref{tab:dateien}). Die Gestaltung (Titelseite, Ränder, Kopfzeilen, Verzeichnisse) steckt in der Klasse \texttt{dhbw-thesis.cls}, die ihr normalerweise nicht anfassen müsst.
+Gearbeitet wird fast nur in wenigen Dateien (\autoref{tab:dateien}). Die Gestaltung (Titelseite, Ränder, Kopfzeilen, Verzeichnisse) steckt in der Klasse \texttt{dhbw-thesis.cls}, die normalerweise nicht geändert werden muss.
 
 \begin{table}[htb]
   \centering
@@ -17,7 +17,7 @@ Ihr arbeitet fast nur in wenigen Dateien (\autoref{tab:dateien}). Die Gestaltung
     \midrule
     main.tex              & Hauptdatei: Klassenoptionen in der Zeile \texttt{\textbackslash documentclass}, Reihenfolge der Kapitel \\
     metadata.tex          & Titel, Name, Matrikelnummer, Firma, Betreuung, Zeitraum \\
-    chapters/             & Eure Kapitel, eine Datei pro Kapitel; die Beispielkapitel liegen je Sprache in \texttt{chapters/de/} und \texttt{chapters/en/} \\
+    chapters/             & Eigene Kapitel, eine Datei pro Kapitel; die Beispielkapitel liegen je Sprache in \texttt{chapters/de/} und \texttt{chapters/en/} \\
     bibliography.bib      & Literaturdatenbank (biblatex/biber) \\
     frontmatter/          & Kurzfassung, Danksagung, Abkürzungen (je Sprache in \texttt{de/} und \texttt{en/}) \\
     appendix/             & Anhänge (je Sprache in \texttt{de/} und \texttt{en/}) \\
@@ -25,16 +25,16 @@ Ihr arbeitet fast nur in wenigen Dateien (\autoref{tab:dateien}). Die Gestaltung
     lang/                 & Texte für Titelseite, Erklärung und Sperrvermerk auf Deutsch und Englisch \\
     \bottomrule
   \end{tabular}
-  \caption{Dateien der Vorlage, die ihr kennen solltet}
+  \caption{Die wichtigsten Dateien der Vorlage}
   \label{tab:dateien}
 \end{table}
 
 \section{Ein neues Kapitel anlegen}
 
-Legt im Ordner \texttt{chapters/} eine neue Datei an, z.\,B. \texttt{03-konzept.tex}, und beginnt sie mit \texttt{\textbackslash chapter\{Konzept\}}. Bindet sie dann in \texttt{main.tex} an der gewünschten Stelle mit \texttt{\textbackslash input\{chapters/03-konzept\}} ein. Die Nummerierung der Kapitel ergibt sich aus der Reihenfolge in \texttt{main.tex}, nicht aus dem Dateinamen.
+Ein neues Kapitel ist eine neue Datei im Ordner \texttt{chapters/}, z.\,B. \texttt{03-konzept.tex}, die mit \texttt{\textbackslash chapter\{Konzept\}} beginnt. Sie wird in \texttt{main.tex} an der gewünschten Stelle mit \texttt{\textbackslash input\{chapters/03-konzept\}} eingebunden. Die Nummerierung der Kapitel ergibt sich aus der Reihenfolge in \texttt{main.tex}, nicht aus dem Dateinamen.
 
-Die Beispielkapitel bindet \texttt{main.tex} mit \texttt{\textbackslash input\{chapters/\textbackslash dhbwlang/...\}} ein; \texttt{\textbackslash dhbwlang} steht für die Sprache aus der Klassenoption \texttt{lang} (\texttt{de} oder \texttt{en}). Mit \texttt{lang=en} erscheinen also die englischen Beispiele. Ihr könnt die Beispieldateien direkt überschreiben oder eigene Dateien anlegen und die Zeilen in \texttt{main.tex} anpassen.
+Die Beispielkapitel bindet \texttt{main.tex} mit \texttt{\textbackslash input\{chapters/\textbackslash dhbwlang/...\}} ein; \texttt{\textbackslash dhbwlang} steht für die Sprache aus der Klassenoption \texttt{lang} (\texttt{de} oder \texttt{en}). Mit \texttt{lang=en} erscheinen also die englischen Beispiele. Die Beispieldateien lassen sich direkt überschreiben; alternativ werden eigene Dateien angelegt und die Zeilen in \texttt{main.tex} angepasst.
 
 \section{Kompilieren}
 
-Die Vorlage ist für Lua\LaTeX{} eingerichtet und funktioniert auch mit pdf\LaTeX. Das Literaturverzeichnis erzeugt \texttt{biber} (nicht das ältere \texttt{bibtex}). Am einfachsten übernimmt \texttt{latexmk} alle nötigen Durchläufe; Overleaf und die VS-Code-Erweiterung LaTeX Workshop nutzen es automatisch. Wie ihr lokal oder auf Overleaf startet, steht in der Datei \texttt{README.md}.
+Die Vorlage ist für Lua\LaTeX{} eingerichtet und funktioniert auch mit pdf\LaTeX. Das Literaturverzeichnis erzeugt \texttt{biber} (nicht das ältere \texttt{bibtex}). Am einfachsten übernimmt \texttt{latexmk} alle nötigen Durchläufe; Overleaf und die VS-Code-Erweiterung LaTeX Workshop nutzen es automatisch. Der Einstieg lokal oder auf Overleaf ist in der Datei \texttt{README.md} beschrieben.

@@ -1,27 +1,27 @@
-%% main.tex -- Hauptdatei eurer Arbeit. Diese Datei wird kompiliert (LuaLaTeX, alternativ pdfLaTeX; Literatur mit biber).
+%% main.tex -- Hauptdatei der Arbeit. Diese Datei wird kompiliert (LuaLaTeX, alternativ pdfLaTeX; Literatur mit biber).
 %%
-%% Was ihr wo ändert:
+%% Was wo geändert wird:
 %%   1. Die Zeile \documentclass unten: Sprache (lang), Art der Arbeit (type) und Sperrvermerk. Alle Optionen stehen in README.md und am Anfang von dhbw-thesis.cls.
 %%   2. metadata.tex: Titel, Name, Firma, Betreuung usw.
-%%   3. chapters/: eure Kapitel. Neue Kapitel legt ihr dort an und bindet sie unten mit \input ein.
+%%   3. chapters/: die Kapitel. Neue Kapitel werden dort angelegt und unten mit \input eingebunden.
 %%   4. bibliography.bib (Literatur), frontmatter/<Sprache>/abbreviations.tex (Abkürzungen), frontmatter/<Sprache>/abstract.tex (Kurzfassung)
 %%
 %% Beispieltexte gibt es auf Deutsch und Englisch: \dhbwlang steht für die Sprache aus der Klassenoption lang (de oder en), \input{chapters/\dhbwlang/01-introduction} lädt also chapters/de/... bzw. chapters/en/....
 %%
-%% PDF/A (z. B. für die Archivierung oder wenn eure Hochschule es für die elektronische Abgabe verlangt): Entfernt das %-Zeichen vor \DocumentMetadata in der nächsten Zeile (geht mit LuaLaTeX und pdfLaTeX). Die Zeile muss vor \documentclass stehen. Details in README.md.
+%% PDF/A (z. B. für die Archivierung oder wenn die Hochschule es für die elektronische Abgabe verlangt): Das %-Zeichen vor \DocumentMetadata in der nächsten Zeile entfernen (geht mit LuaLaTeX und pdfLaTeX). Die Zeile muss vor \documentclass stehen. Details in README.md.
 % \DocumentMetadata{pdfstandard=a-2b, pdfversion=1.7}
 \documentclass[lang=de, type=bachelorarbeit, sperrvermerk=false]{dhbw-thesis}
 
 \input{metadata}
 \addbibresource{bibliography.bib}
 
-% Eigene Pakete und Befehle könnt ihr hier ergänzen, z. B. \usepackage{tikz}
+% Eigene Pakete und Befehle lassen sich hier ergänzen, z. B. \usepackage{tikz}
 
 \begin{document}
 
 % ---------------------------------------------------------------------------
 % Vorspann: Titelseite, Erklärung, Verzeichnisse (römische Seitenzahlen)
-% TODO(DHBW-Richtlinien): Reihenfolge und Umfang des Vorspanns stammen aus der bisherigen Vorlage. Bitte mit den Vorgaben eures Studiengangs abgleichen.
+% TODO(DHBW-Richtlinien): Reihenfolge und Umfang des Vorspanns stammen aus der bisherigen Vorlage. Mit den Vorgaben des Studiengangs abgleichen.
 % ---------------------------------------------------------------------------
 \maketitle
 \frontmatter
@@ -33,7 +33,7 @@
 \input{frontmatter/\dhbwlang/acknowledgements}
 
 \tableofcontents
-% Verzeichnisse, die ihr nicht braucht, könnt ihr löschen.
+% Nicht benötigte Verzeichnisse können gelöscht werden.
 \listoffigures
 \listoftables
 \lstlistoflistings

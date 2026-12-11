@@ -2,12 +2,12 @@
 \chapter{Beispiel-Kapitel: Die wichtigsten \LaTeX-Werkzeuge}
 \label{chap:grundlagen}
 
-Dieses Kapitel zeigt an kurzen Beispielen alles, was ihr für eine typische Arbeit braucht. Schaut euch dazu am besten den Quelltext in \texttt{chapters/de/02-latex-basics.tex} neben dem PDF an.
+Dieses Kapitel zeigt an kurzen Beispielen alles, was für eine typische Arbeit gebraucht wird. Am anschaulichsten ist es, dazu den Quelltext in \texttt{chapters/de/02-latex-basics.tex} neben dem PDF zu betrachten.
 
 \section{Gliederung}
 \label{sec:gliederung}
 
-Neben \texttt{\textbackslash chapter} gibt es \texttt{\textbackslash section}, \texttt{\textbackslash subsection} und \texttt{\textbackslash subsubsection}. Vermeidet eine zu tiefe Gliederung (z.\,B. einen Abschnitt 3.4.2.5). Absätze trennt ihr durch eine Leerzeile, nicht durch \texttt{\textbackslash\textbackslash}.
+Neben \texttt{\textbackslash chapter} gibt es \texttt{\textbackslash section}, \texttt{\textbackslash subsection} und \texttt{\textbackslash subsubsection}. Eine zu tiefe Gliederung (z.\,B. ein Abschnitt 3.4.2.5) ist zu vermeiden. Absätze werden durch eine Leerzeile getrennt, nicht durch \texttt{\textbackslash\textbackslash}.
 
 \subsection{Aufzählungen}
 
@@ -32,7 +32,7 @@ Bewährt hat sich ein Präfix im Namen: \texttt{chap:}, \texttt{sec:}, \texttt{f
 \section{Zitieren und Literaturverzeichnis}
 \label{sec:zitieren}
 
-Quellen pflegt ihr in \texttt{bibliography.bib}; Literaturverwaltungen wie Zotero, Citavi oder JabRef exportieren dieses Format. Im Text zitiert ihr über den Schlüssel des Eintrags. Ins Literaturverzeichnis kommen automatisch genau die zitierten Quellen.
+Quellen werden in \texttt{bibliography.bib} gepflegt; Literaturverwaltungen wie Zotero, Citavi oder JabRef exportieren dieses Format. Im Text wird über den Schlüssel des Eintrags zitiert. Ins Literaturverzeichnis kommen automatisch genau die zitierten Quellen.
 
 \begin{itemize}
   \item \texttt{\textbackslash autocite\{ME12\}}: \autocite{ME12}
@@ -43,11 +43,11 @@ Quellen pflegt ihr in \texttt{bibliography.bib}; Literaturverwaltungen wie Zoter
   \item eine Online-Quelle \autocite{Borchers2015}, eine Norm \autocite{DIN69901-2} und ein Handbuch \autocite{Kohm2025}.
 \end{itemize}
 
-Verwendet konsequent \texttt{\textbackslash autocite}: Dann lässt sich der Zitierstil (numerisch, Autor-Jahr, Fußnoten) über die Klassenoptionen \texttt{citestyle} und \texttt{autocite} umstellen, ohne den Text zu ändern. Welcher Stil verlangt ist, klärt ihr mit eurer Betreuung.
+Wird konsequent \texttt{\textbackslash autocite} verwendet, dann lässt sich der Zitierstil (numerisch, Autor-Jahr, Fußnoten) über die Klassenoptionen \texttt{citestyle} und \texttt{autocite} umstellen, ohne den Text zu ändern. Welcher Stil verlangt ist, ist mit der Betreuung zu klären.
 
 \section{Anführungszeichen, Zitate und Fußnoten}
 
-Anführungszeichen setzt ihr mit \texttt{\textbackslash enquote\{...\}}, damit sie zur Sprache passen: \enquote{so sieht das aus}. Längere wörtliche Zitate setzt ihr als eingerückten Block:
+Anführungszeichen entstehen mit \texttt{\textbackslash enquote\{...\}}, damit sie zur Sprache passen: \enquote{so sieht das aus}. Längere wörtliche Zitate stehen als eingerückter Block:
 
 \blockquote[{\cite[S.~42]{ME12}}]{Ein längeres wörtliches Zitat wird eingerückt und ohne Anführungszeichen gesetzt. Die Quellenangabe folgt direkt darauf.}
 
@@ -56,16 +56,16 @@ Fußnoten erzeugt \texttt{\textbackslash footnote\{...\}}.\footnote{Dies ist ein
 \section{Abkürzungen}
 \label{sec:abkuerzungen}
 
-Abkürzungen definiert ihr einmal in \texttt{frontmatter/de/abbreviations.tex} und verwendet sie mit \texttt{\textbackslash ac\{...\}}. Beim ersten Auftreten erscheint die Langform, danach die Kurzform: Diese Vorlage wurde an der \ac{DHBW} entwickelt. An der \ac{DHBW} wechseln Theorie- und Praxisphasen. Ins Abkürzungsverzeichnis kommen nur Abkürzungen, die im Text vorkommen, wie hier \ac{API} und \ac{RDBMS}.
+Abkürzungen werden einmal in \texttt{frontmatter/de/abbreviations.tex} definiert und mit \texttt{\textbackslash ac\{...\}} verwendet. Beim ersten Auftreten erscheint die Langform, danach die Kurzform: Diese Vorlage wurde an der \ac{DHBW} entwickelt. An der \ac{DHBW} wechseln Theorie- und Praxisphasen. Ins Abkürzungsverzeichnis kommen nur Abkürzungen, die im Text vorkommen, wie hier \ac{API} und \ac{RDBMS}.
 
 \section{Abbildungen}
 \label{sec:abbildungen}
 
-Abbildungen legt ihr im Ordner \texttt{images/} ab und bindet sie mit \texttt{\textbackslash includegraphics} ein; den Ordner und die Dateiendung müsst ihr nicht angeben. Verwendet nach Möglichkeit Vektorgrafiken als PDF, Fotos als JPG oder PNG. Abbildungen und Tabellen sind \enquote{Gleitobjekte}: \LaTeX{} platziert sie dort, wo sie gut passen, deshalb verweist ihr im Text mit \autoref{fig:beispiel} darauf statt mit \enquote{die folgende Abbildung}.
+Abbildungen liegen im Ordner \texttt{images/} und werden mit \texttt{\textbackslash includegraphics} eingebunden; Ordner und Dateiendung müssen nicht angegeben werden. Nach Möglichkeit eignen sich Vektorgrafiken als PDF, für Fotos JPG oder PNG. Abbildungen und Tabellen sind \enquote{Gleitobjekte}: \LaTeX{} platziert sie dort, wo sie gut passen, deshalb wird im Text mit \autoref{fig:beispiel} darauf verwiesen statt mit \enquote{die folgende Abbildung}.
 
 \begin{figure}[htb]
   \centering
-  \includegraphics[width=0.6\textwidth]{example-image-a}% Beispielbild aus dem Paket mwe; eure Bilder liegen in images/
+  \includegraphics[width=0.6\textwidth]{example-image-a}% Beispielbild aus dem Paket mwe; eigene Bilder liegen in images/
   \caption[Beispielabbildung]{Beispielabbildung mit Quellenangabe in der Beschriftung. Der optionale Kurztitel in eckigen Klammern erscheint im Abbildungsverzeichnis.\\Quelle: in Anlehnung an \cite[S.~223]{TD15}}
   \label{fig:beispiel}
 \end{figure}
@@ -73,7 +73,7 @@ Abbildungen legt ihr im Ordner \texttt{images/} ab und bindet sie mit \texttt{\t
 \section{Tabellen}
 \label{sec:tabellen}
 
-Für Tabellen nutzt ihr \texttt{tabular} mit den Linien aus dem Paket \texttt{booktabs} (\texttt{\textbackslash toprule}, \texttt{\textbackslash midrule}, \texttt{\textbackslash bottomrule}). Senkrechte Linien braucht ihr in der Regel nicht. Die Beschriftung einer Tabelle steht üblicherweise darüber (\autoref{tab:vergleich}).
+Für Tabellen dient \texttt{tabular} mit den Linien aus dem Paket \texttt{booktabs} (\texttt{\textbackslash toprule}, \texttt{\textbackslash midrule}, \texttt{\textbackslash bottomrule}). Senkrechte Linien sind in der Regel nicht nötig. Die Beschriftung einer Tabelle steht üblicherweise darüber (\autoref{tab:vergleich}).
 
 \begin{table}[htb]
   \centering
@@ -92,7 +92,7 @@ Für Tabellen nutzt ihr \texttt{tabular} mit den Linien aus dem Paket \texttt{bo
 \section{Quelltexte}
 \label{sec:quelltexte}
 
-Kurze Befehle im Fließtext setzt ihr mit \texttt{\textbackslash lstinline}, z.\,B. \lstinline[language=Python]|print("Hallo")|. Längere Quelltexte stehen in einer \texttt{lstlisting}-Umgebung (\autoref{lst:apriori}) und erscheinen im Quelltextverzeichnis. Ganze Dateien bindet ihr mit \texttt{\textbackslash lstinputlisting} ein, siehe Anhang~\ref{app:beispiel}.
+Kurze Befehle im Fließtext entstehen mit \texttt{\textbackslash lstinline}, z.\,B. \lstinline[language=Python]|print("Hallo")|. Längere Quelltexte stehen in einer \texttt{lstlisting}-Umgebung (\autoref{lst:apriori}) und erscheinen im Quelltextverzeichnis. Ganze Dateien werden mit \texttt{\textbackslash lstinputlisting} eingebunden, siehe Anhang~\ref{app:beispiel}.
 
 \begin{lstlisting}[language=Python, caption={Einlesen eines Datensatzes mit pandas}, label=lst:apriori]
 import pandas as pd
@@ -105,7 +105,7 @@ print(len(movie_data))
 \section{Formeln}
 \label{sec:formeln}
 
-Formeln im Fließtext stehen zwischen Dollarzeichen, z.\,B. $a^2 + b^2 = c^2$. Abgesetzte, nummerierte Formeln setzt ihr mit \texttt{equation} und verweist mit \texttt{\textbackslash eqref} darauf, z.\,B. auf \eqref{eq:mittelwert}:
+Formeln im Fließtext stehen zwischen Dollarzeichen, z.\,B. $a^2 + b^2 = c^2$. Abgesetzte, nummerierte Formeln entstehen mit \texttt{equation}, Verweise darauf mit \texttt{\textbackslash eqref}, z.\,B. auf \eqref{eq:mittelwert}:
 \begin{equation}
   \bar{x} = \frac{1}{n} \sum_{i=1}^{n} x_i
   \label{eq:mittelwert}
@@ -119,7 +119,7 @@ Mehrzeilige Rechnungen richtet \texttt{align} am \texttt{\&} aus:
 \section{Algorithmen}
 \label{sec:algorithmen}
 
-Pseudocode setzt ihr mit den Paketen \texttt{algorithm} und \texttt{algpseudocode}. Auch einzelne Zeilen lassen sich referenzieren, wie die Schleife in Zeile~\ref{alg:euclid:while} von \autoref{alg:euclid}.
+Pseudocode entsteht mit den Paketen \texttt{algorithm} und \texttt{algpseudocode}. Auch einzelne Zeilen lassen sich referenzieren, wie die Schleife in Zeile~\ref{alg:euclid:while} von \autoref{alg:euclid}.
 
 \begin{algorithm}[htb]
   \caption{Euklidischer Algorithmus}
@@ -139,4 +139,4 @@ Pseudocode setzt ihr mit den Paketen \texttt{algorithm} und \texttt{algpseudocod
 
 \section{Stichwortverzeichnis (optional)}
 
-Mit der Klassenoption \texttt{index=true} erzeugt die Vorlage ein Stichwortverzeichnis. Einträge markiert ihr im Text mit \texttt{\textbackslash index\{Begriff\}}\index{Stichwortverzeichnis}. Ohne die Option werden diese Befehle ignoriert.
+Mit der Klassenoption \texttt{index=true} erzeugt die Vorlage ein Stichwortverzeichnis. Einträge werden im Text mit \texttt{\textbackslash index\{Begriff\}}\index{Stichwortverzeichnis} markiert. Ohne die Option werden diese Befehle ignoriert.

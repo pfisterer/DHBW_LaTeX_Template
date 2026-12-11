@@ -3,7 +3,7 @@
 %% Copyright 2015-2026 Bernhard Drabant, Dennis Pfisterer, Julian Reichwald und Mitwirkende (siehe NOTICE)
 %% Lizenz: Apache License 2.0 (siehe LICENSE)
 %%
-%% Diese Datei müsst ihr normalerweise NICHT ändern. Eure Angaben gehören in metadata.tex, eure Texte in chapters/. Die Optionen der Klasse setzt ihr in der Zeile \documentclass in main.tex, z. B.:
+%% Diese Datei muss normalerweise NICHT geändert werden. Die Angaben zur Arbeit gehören in metadata.tex, die Texte in chapters/. Die Optionen der Klasse stehen in der Zeile \documentclass in main.tex, z. B.:
 %%
 %%   \documentclass[lang=de, type=bachelorarbeit, sperrvermerk=false]{dhbw-thesis}
 %%
@@ -115,7 +115,7 @@
 \RequirePackage[printonlyused]{acronym}
 
 % Literaturverzeichnis mit biblatex und biber
-% TODO(DHBW-Richtlinien): Zitierstil (bisher numeric, inline) mit eurer Betreuung abstimmen; umschalten mit der Option citestyle.
+% TODO(DHBW-Richtlinien): Zitierstil (bisher numeric, inline) mit der Betreuung abstimmen; umschalten mit der Option citestyle.
 \edef\dhbw@tempa{\noexpand\RequirePackage[backend=biber,style=\dhbw@citestyle,autocite=\dhbw@autocite]{biblatex}}\dhbw@tempa
 \DefineBibliographyStrings{ngerman}{andothers={{et\,al\adddot}},bibliography={Literaturverzeichnis},references={Literaturverzeichnis}}
 \setlength{\bibparsep}{0.5\parskip}
@@ -143,7 +143,7 @@
     \else
       \dhbw@ifequal{\dhbw@markdownmode}{auto}%
         {\ClassWarningNoLine{dhbw-thesis}{Markdown-Dateien werden übersprungen. Mit pdfLaTeX braucht das Paket markdown Shell-Escape (-shell-escape), mit LuaLaTeX nicht}}%
-        {\ClassError{dhbw-thesis}{Option markdown=true braucht LuaLaTeX oder pdfLaTeX mit -shell-escape}{Kompiliert mit LuaLaTeX (latexmk ohne -pdf) oder aktiviert Shell-Escape. Auf Overleaf ist Shell-Escape aktiv.}}%
+        {\ClassError{dhbw-thesis}{Option markdown=true braucht LuaLaTeX oder pdfLaTeX mit -shell-escape}{Abhilfe: mit LuaLaTeX kompilieren (latexmk ohne -pdf) oder Shell-Escape aktivieren. Auf Overleaf ist Shell-Escape aktiv.}}%
     \fi
   \fi
 }
@@ -218,7 +218,7 @@
 %% ---------------------------------------------------------------------------
 \input{lang/\dhbw@lang.tex}
 \ifcsname dhbw@typename@\dhbw@type\endcsname\else
-  \ClassError{dhbw-thesis}{Unbekannte Art der Arbeit `\dhbw@type'}{Erlaubt sind type=projektarbeit, studienarbeit, bachelorarbeit oder masterarbeit. Eine abweichende Bezeichnung setzt ihr in metadata.tex mit art={...}.}
+  \ClassError{dhbw-thesis}{Unbekannte Art der Arbeit `\dhbw@type'}{Erlaubt sind type=projektarbeit, studienarbeit, bachelorarbeit oder masterarbeit. Eine abweichende Bezeichnung lässt sich in metadata.tex mit art={...} setzen.}
   \def\dhbw@type{bachelorarbeit}
 \fi
 \newcommand*\dhbw@typename{\dhbw@ifempty{\dhbw@art}{\csname dhbw@typename@\dhbw@type\endcsname}{\dhbw@art}}
@@ -277,7 +277,7 @@
 \newcommand\dhbw@row[2]{\dhbw@ifempty{#2}{}{#1: & #2\\[1.5mm]}}
 \newcommand\dhbw@logo[2]{\dhbw@ifempty{#2}{}{\includegraphics[#1]{#2}}}
 
-% TODO(DHBW-Richtlinien): Aufbau, Pflichtangaben und Logos der Titelseite stammen aus der bisherigen Vorlage. Bitte mit den Vorgaben eures Studiengangs abgleichen.
+% TODO(DHBW-Richtlinien): Aufbau, Pflichtangaben und Logos der Titelseite stammen aus der bisherigen Vorlage. Mit den Vorgaben des Studiengangs abgleichen.
 \renewcommand*\maketitle{%
   \pagenumbering{Alph}% eigene Seitennamen für die Titelseite, damit hyperref sie nicht mit Seite 1 verwechselt
   \begin{titlepage}

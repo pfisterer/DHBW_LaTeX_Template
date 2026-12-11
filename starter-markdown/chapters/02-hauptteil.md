@@ -2,7 +2,7 @@
 
 ## Text und Listen
 
-Ihr schreibt **fett**, *kursiv* und `Code im Text`. Aufzählungen beginnen mit einem Strich:
+Text lässt sich **fett**, *kursiv* und als `Code im Text` setzen. Aufzählungen beginnen mit einem Strich:
 
 - erster Punkt
 - zweiter Punkt
@@ -14,7 +14,7 @@ Nummerierte Listen beginnen mit einer Zahl:
 
 ## Zitieren {#sec:zitieren}
 
-Quellen stehen in `bibliography.bib` und werden wie in Pandoc zitiert: [@ME12] oder mit Seitenangabe [@ME12, S. 18], mehrere Quellen mit Semikolon [@TD15; @Kohm2025]. Das Literaturverzeichnis entsteht automatisch. Fußnoten schreibt ihr direkt in den Text.^[Eine Fußnote.]
+Quellen stehen in `bibliography.bib` und werden wie in Pandoc zitiert: [@ME12] oder mit Seitenangabe [@ME12, S. 18], mehrere Quellen mit Semikolon [@TD15; @Kohm2025]. Das Literaturverzeichnis entsteht automatisch. Fußnoten stehen direkt im Text.^[Eine Fußnote.]
 
 ## Tabellen
 
@@ -28,7 +28,7 @@ Quellen stehen in `bibliography.bib` und werden wie in Pandoc zitiert: [@ME12] o
 
 ## Abbildungen
 
-Ein Bild mit Titel in Anführungszeichen wird zur Abbildung mit Beschriftung und erscheint im Abbildungsverzeichnis. Eigene Bilder legt ihr in den Ordner `images/`.
+Ein Bild mit Titel in Anführungszeichen wird zur Abbildung mit Beschriftung und erscheint im Abbildungsverzeichnis. Eigene Bilder gehören in den Ordner `images/`.
 
 ![Beispielbild](example-image-a.pdf "Ein Beispielbild")
 
@@ -41,6 +41,6 @@ def hallo(name: str) -> str:
 
 ## Querverweise und LaTeX
 
-Überschriften bekommen mit `{#sec:name}` eine Kennung. Darauf und auf alles andere verweist ihr mit einem LaTeX-Befehl als Rohtext: siehe Abschnitt `\ref{sec:zitieren}`{=latex}. Genauso lassen sich einzelne LaTeX-Befehle einbetten, etwa eine Formel `$\bar{x} = \frac{1}{n} \sum_{i=1}^{n} x_i$`{=latex}.
+Überschriften bekommen mit `{#sec:name}` eine Kennung. Verweise darauf und auf alles andere erfolgen mit einem LaTeX-Befehl als Rohtext: siehe Abschnitt `\ref{sec:zitieren}`{=latex}. Genauso lassen sich einzelne LaTeX-Befehle einbetten, etwa eine Formel `$\bar{x} = \frac{1}{n} \sum_{i=1}^{n} x_i$`{=latex}.
 
-Für nummerierte Formeln, Algorithmen oder Abbildungen mit eigenem Label ist LaTeX besser geeignet. Ihr könnt dafür jederzeit ein Kapitel als `.tex`-Datei schreiben und in `main.tex` mit `\input{...}` einbinden.
+Für nummerierte Formeln, Algorithmen oder Abbildungen mit eigenem Label ist LaTeX besser geeignet. Dafür lässt sich jederzeit ein Kapitel als `.tex`-Datei schreiben und in `main.tex` mit `\input{...}` einbinden.
