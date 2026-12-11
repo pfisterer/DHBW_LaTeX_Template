@@ -24,7 +24,7 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 \documentclass[fontsize=12pt,BCOR=5mm,DIV=12,parskip=half,listof=totoc,
-               paper=a4,toc=bibliography,pointlessnumbers]{scrreprt}
+               paper=a4,toc=bibliography,numbers=noenddot]{scrreprt}
                
 \usepackage[utf8]{inputenc}
 
@@ -66,46 +66,15 @@
 % autocite=footnote
 %
 \usepackage[backend=biber, autocite=inline, style=numeric]{biblatex} 	
-\usepackage{makeidx}                  % allows index generation
-\usepackage{listings}	                %Format Listings properly
-\usepackage{lipsum}                   % Blindtext
-\usepackage{graphicx}                 % use various graphics formats
-\usepackage[german]{varioref}         % nicer references \vref
-\usepackage{caption}	                % better Captions
-\usepackage{booktabs}                 % nicer Tabs
-\usepackage[hidelinks=true]{hyperref} % keine roten Markierungen bei Links
-\usepackage{fnpct}                    % Correct superscripts 
-\usepackage{calc}                     % Used for extra space below footsepline, in particular
-\usepackage{array}
-\usepackage{acronym}
-\usepackage{algorithm}
-\usepackage{algpseudocode}
-\usepackage{setspace}
-\usepackage{tocloft}
-\usepackage[T1]{fontenc}
-
 % Definitionen und Commands
 \newcommand{\indextype}{numeric}
+\newcommand{\position}{inline}
 \newcommand{\abs}{\par\vskip 0.2cm\goodbreak\noindent}
 \newcommand{\nl}{\par\noindent}
 \newcommand{\mcl}[1]{\mathcal{#1}}
 \newcommand{\nowrite}[1]{}
 \newcommand{\NN}{{\mathbb N}}
 \newcommand{\imagedir}{img}
-\newcommand{\TitelDerArbeit}[1]{\def\DerTitelDerArbeit{#1}\hypersetup{pdftitle={#1}}}
-\newcommand{\AutorDerArbeit}[1]{\def\DerAutorDerArbeit{#1}\hypersetup{pdfauthor={#1}}}
-\newcommand{\Firma}[1]{\def\DerNameDerFirma{#1}}
-\newcommand{\Kurs}[1]{\def\DieKursbezeichnung{#1}}
-\newcommand{\Abteilung}[1]{\def\DerNameDerAbteilung{#1}}
-\newcommand{\Studiengangsleiter}[1]{\def\DerStudiengangsleiter{#1}}
-\newcommand{\WissBetreuer}[1]{\def\DerWissBetreuer{#1}}
-\newcommand{\FirmenBetreuer}[1]{\def\DerFirmenBetreuer{#1}}
-\newcommand{\Bearbeitungszeitraum}[1]{\def\DerBearbeitungszeitraum{#1}}
-\newcommand{\Abgabedatum}[1]{\def\DasAbgabedatum{#1}}
-\newcommand{\Matrikelnummer}[1]{\def\DieMatrikelnummer{#1}}
-\newcommand{\Studienrichtung}[1]{\def\DieStudienrichtung{#1}}
-\newcommand{\ArtDerArbeit}[1]{\def\DieArtDerArbeit{#1}}
-\newcommand{\Literaturverzeichnis}{Literaturverzeichnis}
 
 % Page Layout
 \oddsidemargin=0mm
