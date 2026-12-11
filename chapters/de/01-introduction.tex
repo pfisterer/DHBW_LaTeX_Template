@@ -1,4 +1,4 @@
-% !TEX root = ../main.tex
+% !TEX root = ../../main.tex
 \chapter{Einleitung}
 \label{chap:einleitung}
 
@@ -17,10 +17,10 @@ Ihr arbeitet fast nur in wenigen Dateien (\autoref{tab:dateien}). Die Gestaltung
     \midrule
     main.tex              & Hauptdatei: Klassenoptionen in der Zeile \texttt{\textbackslash documentclass}, Reihenfolge der Kapitel \\
     metadata.tex          & Titel, Name, Matrikelnummer, Firma, Betreuung, Zeitraum \\
-    chapters/             & Eure Kapitel, eine Datei pro Kapitel \\
+    chapters/             & Eure Kapitel, eine Datei pro Kapitel; die Beispielkapitel liegen je Sprache in \texttt{chapters/de/} und \texttt{chapters/en/} \\
     bibliography.bib      & Literaturdatenbank (biblatex/biber) \\
-    frontmatter/          & Kurzfassung, Danksagung, Abkürzungen \\
-    appendix/             & Anhänge \\
+    frontmatter/          & Kurzfassung, Danksagung, Abkürzungen (je Sprache in \texttt{de/} und \texttt{en/}) \\
+    appendix/             & Anhänge (je Sprache in \texttt{de/} und \texttt{en/}) \\
     images/               & Abbildungen und Logos \\
     lang/                 & Texte für Titelseite, Erklärung und Sperrvermerk auf Deutsch und Englisch \\
     \bottomrule
@@ -32,6 +32,8 @@ Ihr arbeitet fast nur in wenigen Dateien (\autoref{tab:dateien}). Die Gestaltung
 \section{Ein neues Kapitel anlegen}
 
 Legt im Ordner \texttt{chapters/} eine neue Datei an, z.\,B. \texttt{03-konzept.tex}, und beginnt sie mit \texttt{\textbackslash chapter\{Konzept\}}. Bindet sie dann in \texttt{main.tex} an der gewünschten Stelle mit \texttt{\textbackslash input\{chapters/03-konzept\}} ein. Die Nummerierung der Kapitel ergibt sich aus der Reihenfolge in \texttt{main.tex}, nicht aus dem Dateinamen.
+
+Die Beispielkapitel bindet \texttt{main.tex} mit \texttt{\textbackslash input\{chapters/\textbackslash dhbwlang/...\}} ein; \texttt{\textbackslash dhbwlang} steht für die Sprache aus der Klassenoption \texttt{lang} (\texttt{de} oder \texttt{en}). Mit \texttt{lang=en} erscheinen also die englischen Beispiele. Ihr könnt die Beispieldateien direkt überschreiben oder eigene Dateien anlegen und die Zeilen in \texttt{main.tex} anpassen.
 
 \section{Kompilieren}
 

@@ -1,6 +1,6 @@
 # Beispiel-Kapitel in Markdown {#chap:markdown}
 
-Dieses Kapitel ist in **Markdown** geschrieben (Datei `chapters/03-markdown-beispiel.md`) und wird in `main.tex` mit `\dhbwmarkdown{...}` eingebunden. Das erledigt das LaTeX-Paket *markdown*. Es funktioniert mit LuaLaTeX ohne weitere Einstellungen und mit pdfLaTeX nur, wenn Shell-Escape aktiv ist (auf Overleaf ist das der Fall).
+Dieses Kapitel ist in **Markdown** geschrieben (Datei `chapters/de/03-markdown.md`) und wird in `main.tex` mit `\dhbwmarkdown{...}` eingebunden. Das erledigt das LaTeX-Paket *markdown*. Es funktioniert mit LuaLaTeX ohne weitere Einstellungen und mit pdfLaTeX nur, wenn Shell-Escape aktiv ist (auf Overleaf ist das der Fall).
 
 ## Was in Markdown geht {#sec:markdown-features}
 

@@ -1,0 +1,11 @@
+% !TEX root = ../../main.tex
+\chapter{Example Appendix}
+\label{app:beispiel}
+
+Appendices are included after \texttt{\textbackslash appendix} in \texttt{main.tex} and numbered with letters (Appendix~\ref{app:beispiel}). Typical contents are extensive tables, questionnaires, interview guides or longer source code.
+
+\section{Longer source code from a file}
+
+Instead of copying source code into the \LaTeX{} file, you can read it directly from a file with \texttt{\textbackslash lstinputlisting} (Listing~\ref{lst:anhang}).
+
+\lstinputlisting[language=Python, caption={Example script from a file}, label=lst:anhang]{appendix/example.py}

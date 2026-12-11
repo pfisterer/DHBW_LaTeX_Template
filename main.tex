@@ -4,7 +4,9 @@
 %%   1. Die Zeile \documentclass unten: Sprache (lang), Art der Arbeit (type) und Sperrvermerk. Alle Optionen stehen in README.md und am Anfang von dhbw-thesis.cls.
 %%   2. metadata.tex: Titel, Name, Firma, Betreuung usw.
 %%   3. chapters/: eure Kapitel. Neue Kapitel legt ihr dort an und bindet sie unten mit \input ein.
-%%   4. bibliography.bib (Literatur), frontmatter/abkuerzungen.tex (Abkürzungen), frontmatter/abstract.tex (Kurzfassung)
+%%   4. bibliography.bib (Literatur), frontmatter/<Sprache>/abbreviations.tex (Abkürzungen), frontmatter/<Sprache>/abstract.tex (Kurzfassung)
+%%
+%% Beispieltexte gibt es auf Deutsch und Englisch: \dhbwlang steht für die Sprache aus der Klassenoption lang (de oder en), \input{chapters/\dhbwlang/01-introduction} lädt also chapters/de/... bzw. chapters/en/....
 %%
 %% PDF/A (z. B. für die Archivierung oder wenn eure Hochschule es für die elektronische Abgabe verlangt): Entfernt das %-Zeichen vor \DocumentMetadata in der nächsten Zeile (geht mit LuaLaTeX und pdfLaTeX). Die Zeile muss vor \documentclass stehen. Details in README.md.
 % \DocumentMetadata{pdfstandard=a-2b, pdfversion=1.7}
@@ -28,7 +30,7 @@
 
 % Danksagung (optional, sonst die nächsten zwei Zeilen löschen)
 \addchap*{\dhbwdanksagungname}
-\input{frontmatter/danksagung}
+\input{frontmatter/\dhbwlang/acknowledgements}
 
 \tableofcontents
 % Verzeichnisse, die ihr nicht braucht, könnt ihr löschen.
@@ -38,29 +40,29 @@
 \listofalgorithms
 
 \addchap{\acronymsname}
-\input{frontmatter/abkuerzungen}
+\input{frontmatter/\dhbwlang/abbreviations}
 
 % TODO(DHBW-Richtlinien): Zeilenabstand 1,5 ab der Kurzfassung (wie in der bisherigen Vorlage)
 \onehalfspacing
 
 \addchap{\dhbwabstractname}
-\input{frontmatter/abstract}
+\input{frontmatter/\dhbwlang/abstract}
 
 % ---------------------------------------------------------------------------
 % Hauptteil (arabische Seitenzahlen)
 % ---------------------------------------------------------------------------
 \mainmatter
-\input{chapters/01-einleitung}
-\input{chapters/02-latex-grundlagen}
-\dhbwmarkdown{chapters/03-markdown-beispiel.md}  % optionales Kapitel in Markdown, siehe README
-\input{chapters/04-fazit}
+\input{chapters/\dhbwlang/01-introduction}
+\input{chapters/\dhbwlang/02-latex-basics}
+\dhbwmarkdown{chapters/\dhbwlang/03-markdown.md}  % optionales Kapitel in Markdown, siehe README
+\input{chapters/\dhbwlang/04-conclusion}
 
 % ---------------------------------------------------------------------------
 % Anhang, Literaturverzeichnis, Stichwortverzeichnis
 % TODO(DHBW-Richtlinien): Die bisherige Vorlage setzt den Anhang vor das Literaturverzeichnis.
 % ---------------------------------------------------------------------------
 \appendix
-\input{appendix/anhang-a}
+\input{appendix/\dhbwlang/appendix-a}
 
 \backmatter
 \singlespacing

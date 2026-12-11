@@ -38,10 +38,10 @@ Die Einstellungen dafür stehen in `latexmkrc`.
 |---|---|---|
 | `main.tex` | Klassenoptionen in der Zeile `\documentclass`, PDF/A, Reihenfolge der Kapitel | ja, wenige Zeilen |
 | `metadata.tex` | Titel, Name, Matrikelnummer, Firma, Betreuung, Zeitraum | ja |
-| `chapters/` | eure Kapitel, eine Datei pro Kapitel | ja |
+| `chapters/` | eure Kapitel, eine Datei pro Kapitel; Beispielkapitel in `chapters/de/` und `chapters/en/` | ja |
 | `bibliography.bib` | Literaturdatenbank | ja |
-| `frontmatter/` | Kurzfassung, Danksagung, Abkürzungen | ja |
-| `appendix/` | Anhänge | bei Bedarf |
+| `frontmatter/` | Kurzfassung, Danksagung, Abkürzungen (je Sprache in `de/` und `en/`) | ja |
+| `appendix/` | Anhänge (je Sprache in `de/` und `en/`) | bei Bedarf |
 | `images/` | Abbildungen, Firmen- und Hochschullogo | bei Bedarf |
 | `lang/` | Texte der Titelseite, Ehrenwörtliche Erklärung, Sperrvermerk (de/en) | nur nach Vorgabe eures Studiengangs |
 | `dhbw-thesis.cls` | Gestaltung | normalerweise nicht |
@@ -65,6 +65,8 @@ Die Angaben in `metadata.tex` setzt ihr als Schlüssel-Wert-Paare:
 Leere Angaben (`gutachter = {}`) erscheinen nicht auf der Titelseite. Verfügbare Schlüssel: `titel`, `untertitel`, `autor`, `matrikelnummer`, `kurs`, `standort`, `studiengang`, `studienrichtung`, `studiengangsleitung`, `firma`, `abteilung`, `betreuer` (wissenschaftliche Betreuung), `firmenbetreuer`, `gutachter`, `bearbeitungszeitraum`, `abgabedatum`, `firmenlogo`, `hochschullogo`, `art` (eigene Bezeichnung der Arbeit, z. B. „Projektarbeit 2“). Englische Aliasse: `title`, `subtitle`, `author`, `location`, `company`.
 
 Ein neues Kapitel legt ihr als `chapters/<name>.tex` an (beginnend mit `\chapter{...}`) und bindet es in `main.tex` mit `\input{chapters/<name>}` ein.
+
+**Beispieltexte auf Deutsch und Englisch:** Die Beispielkapitel, Kurzfassung, Danksagung, Abkürzungen und der Anhang liegen je Sprache in einem Unterordner `de/` bzw. `en/`. `main.tex` bindet sie mit `\input{chapters/\dhbwlang/01-introduction}` usw. ein; `\dhbwlang` ist die Sprache aus der Klassenoption `lang`. Mit `lang=en` seht ihr also englische Beispiele. Den Ordner der anderen Sprache könnt ihr löschen.
 
 ## Optionen der Klasse
 
@@ -91,10 +93,10 @@ Alle anderen Optionen gehen an KOMA-Script (`scrreprt`), z. B. `fontsize=11pt`, 
 
 ## Kapitel in Markdown (optional)
 
-Kapitel können auch in Markdown geschrieben werden. Das Beispiel `chapters/03-markdown-beispiel.md` wird in `main.tex` so eingebunden:
+Kapitel können auch in Markdown geschrieben werden. Das Beispiel `chapters/de/03-markdown.md` (englisch: `chapters/en/03-markdown.md`) wird in `main.tex` so eingebunden:
 
 ```latex
-\dhbwmarkdown{chapters/03-markdown-beispiel.md}
+\dhbwmarkdown{chapters/\dhbwlang/03-markdown.md}
 ```
 
 Dafür nutzt die Vorlage das LaTeX-Paket [markdown](https://ctan.org/pkg/markdown):
@@ -149,7 +151,7 @@ Die folgenden Punkte regeln die Richtlinien der DHBW bzw. eures Studiengangs. Di
 
 **Umlaute in Quelltexten fehlen oder erzeugen Fehler.** Die Vorlage behandelt deutsche Umlaute in `listings`; für andere Sonderzeichen kompiliert mit LuaLaTeX.
 
-**Ich möchte die Vorlage auf Englisch.** `lang=en` in `main.tex` setzen. Die Beispielkapitel bleiben deutsch; Überschriften der Verzeichnisse, Titelseite und Erklärung werden englisch.
+**Ich möchte die Vorlage auf Englisch.** `lang=en` in `main.tex` setzen. Dann werden Titelseite, Erklärung, Überschriften der Verzeichnisse und die Beispieltexte (aus den Ordnern `en/`) englisch.
 
 ## Version, Lizenz, Mitwirkende
 
@@ -168,7 +170,7 @@ LaTeX template for project reports, student research projects, bachelor and mast
 - **Overleaf:** download `dhbw-thesis-<version>.zip` from the releases, then *New Project → Upload Project*. `main.tex` is the main file.
 - **Engine:** LuaLaTeX is the default (`latexmk`); pdfLaTeX works too (`latexmk -pdf`). On Overleaf, set *Menu → Compiler → LuaLaTeX* after uploading the zip; uploads always start with the instance's default compiler.
 - **Local:** `latexmk`; requires `biber`.
-- **Edit:** `metadata.tex` (title page data via `\dhbwset{...}`), `chapters/`, `bibliography.bib`, `frontmatter/`. Class options in the `\documentclass` line of `main.tex`: `lang=de|en`, `type=projektarbeit|studienarbeit|bachelorarbeit|masterarbeit`, `sperrvermerk=true|false`, `font=sans|serif`, `citestyle=...`, `autocite=inline|footnote`, `markdown=auto|true|false`, `index=true|false`.
+- **Edit:** `metadata.tex` (title page data via `\dhbwset{...}`), `chapters/`, `bibliography.bib`, `frontmatter/`. With `lang=en` the example chapters, abstract, acknowledgements, abbreviations and appendix are taken from the `en/` subfolders (`\input{chapters/\dhbwlang/...}`). Class options in the `\documentclass` line of `main.tex`: `lang=de|en`, `type=projektarbeit|studienarbeit|bachelorarbeit|masterarbeit`, `sperrvermerk=true|false`, `font=sans|serif`, `citestyle=...`, `autocite=inline|footnote`, `markdown=auto|true|false`, `index=true|false`.
 - **PDF/A:** uncomment `\DocumentMetadata{pdfstandard=a-2b, pdfversion=1.7}` above `\documentclass` in `main.tex` (works with LuaLaTeX and pdfLaTeX, checked with veraPDF in CI).
 - **Markdown chapters** via `\dhbwmarkdown{file.md}` work with LuaLaTeX out of the box and with pdfLaTeX only with `-shell-escape` (enabled on Overleaf).
 - **License:** Apache 2.0 (see `LICENSE` and `NOTICE`); the DHBW logo is excluded.

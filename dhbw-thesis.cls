@@ -209,6 +209,7 @@
 % Zum Weiterverwenden im eigenen Text
 \newcommand*\dhbwtitel{\dhbw@titel}
 \newcommand*\dhbwautor{\dhbw@autor}
+\newcommand*\dhbwlang{\dhbw@lang}% de oder en, z. B. für \input{chapters/\dhbwlang/...}
 % Titel, Autor und Sprache für die PDF-Eigenschaften (mit \DocumentMetadata auch in den XMP-Metadaten für PDF/A)
 \AtBeginDocument{\hypersetup{pdftitle={\dhbw@titel},pdfauthor={\dhbw@autor},pdfsubject={\dhbw@typename},pdflang={\dhbw@ifequal{\dhbw@lang}{en}{en}{de}}}}
 
