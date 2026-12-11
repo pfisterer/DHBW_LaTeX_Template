@@ -114,7 +114,7 @@ Die folgenden Punkte regeln die Richtlinien der DHBW bzw. eures Studiengangs. Di
 - **Ehrenwörtliche Erklärung:** Wortlaut (`lang/de.tex`), insbesondere ob eine Erklärung zur Nutzung von KI-Werkzeugen verlangt wird; ob eine englische Fassung (`lang/en.tex`, inoffizielle Übersetzung) zulässig ist.
 - **Sperrvermerk:** Wortlaut (`lang/de.tex`, `lang/en.tex`) und Position im Dokument.
 - **Titelseite:** Pflichtangaben, Bezeichnungen (z. B. „Wissenschaftliche(r) Betreuer(in)“), Bezeichnung der Art der Arbeit, englische Bezeichnungen, Logos und deren Größe (`dhbw-thesis.cls`, `metadata.tex`).
-- **Logo:** `images/dhbw-logo.jpg` ist das bisherige Logo des Standorts Mannheim; verwendet das aktuelle offizielle Logo eures Standorts.
+- **Logo:** `images/dhbw-logo.pdf` ist das allgemeine DHBW-Logo als Vektorgrafik, ohne Standort. Verlangt euer Studiengang das Logo eures Standorts, ersetzt es (`hochschullogo` in `metadata.tex`).
 - **Seitenränder und Satzspiegel:** Textblock 159 mm × 251 mm wie bisher (`dhbw-thesis.cls`).
 - **Schrift und Schriftgröße:** serifenlose Latin Modern, 12 pt (`font=serif` für Serifenschrift).
 - **Zeilenabstand:** 1,5-zeilig ab der Kurzfassung, Literaturverzeichnis einzeilig (`main.tex`).

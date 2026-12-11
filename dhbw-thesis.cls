@@ -177,8 +177,8 @@
 \newcommand*\dhbw@gutachter{}
 \newcommand*\dhbw@bearbeitungszeitraum{}
 \newcommand*\dhbw@abgabedatum{}
-\newcommand*\dhbw@firmenlogo{firmenlogo}
-\newcommand*\dhbw@hochschullogo{dhbw-logo}
+\newcommand*\dhbw@firmenlogo{firmenlogo.jpg}
+\newcommand*\dhbw@hochschullogo{dhbw-logo.pdf}
 \DeclareKeys[dhbwmeta]{
   art.store                  = \dhbw@art,
   titel.store                = \dhbw@titel,
