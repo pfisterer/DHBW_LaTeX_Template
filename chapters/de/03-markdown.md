@@ -26,6 +26,10 @@ def hallo(name: str) -> str:
     return f"Hallo {name}!"
 ```
 
+Ein Bild mit Titel in Anführungszeichen wird zur Abbildung mit Beschriftung und erscheint im Abbildungsverzeichnis:
+
+![Beispielbild](example-image-a.pdf "Beispielabbildung aus einem Markdown-Kapitel")
+
 ## Grenzen
 
 Markdown eignet sich für Fließtext. Für Gleitobjekte mit eigenem Label, Formeln mit Nummer, Algorithmen oder genaue Platzierung bleibt LaTeX das bessere Werkzeug; Markdown- und LaTeX-Kapitel lassen sich beliebig mischen.

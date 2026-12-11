@@ -8,8 +8,8 @@
 %%
 %% Beispieltexte gibt es auf Deutsch und Englisch: \dhbwlang steht für die Sprache aus der Klassenoption lang (de oder en), \input{chapters/\dhbwlang/01-introduction} lädt also chapters/de/... bzw. chapters/en/....
 %%
-%% PDF/A (z. B. für die Archivierung oder wenn die Hochschule es für die elektronische Abgabe verlangt): Das %-Zeichen vor \DocumentMetadata in der nächsten Zeile entfernen (geht mit LuaLaTeX und pdfLaTeX). Die Zeile muss vor \documentclass stehen. Details in README.md.
-% \DocumentMetadata{pdfstandard=a-2b, pdfversion=1.7}
+%% PDF/A-2b (Langzeitarchivierung) ist Standard, mit LuaLaTeX und pdfLaTeX. Die Zeile \DocumentMetadata muss vor \documentclass stehen. Kommt ein zusätzlich geladenes Paket damit nicht zurecht (Fehler beim Kompilieren nach dem Hinzufügen eines Pakets), lässt sich PDF/A abschalten, indem die nächste Zeile mit % auskommentiert wird. Details in README.md.
+\DocumentMetadata{pdfstandard=a-2b, pdfversion=1.7}
 \documentclass[lang=de, type=bachelorarbeit, sperrvermerk=false]{dhbw-thesis}
 
 \input{metadata}

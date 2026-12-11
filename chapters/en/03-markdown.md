@@ -26,6 +26,10 @@ def hello(name: str) -> str:
     return f"Hello {name}!"
 ```
 
+An image with a title in quotation marks becomes a figure with a caption and appears in the list of figures:
+
+![Example image](example-image-a.pdf "Example figure from a Markdown chapter")
+
 ## Limitations
 
-Markdown is well suited for running text. For floats with their own label, numbered equations, algorithms or precise placement, LaTeX remains the better tool; you can mix Markdown and LaTeX chapters freely.
+Markdown is well suited for running text. For floats with their own label, numbered equations, algorithms or precise placement, LaTeX remains the better tool; Markdown and LaTeX chapters can be mixed freely.

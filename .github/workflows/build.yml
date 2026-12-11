@@ -1,8 +1,7 @@
-# Baut die Vorlage in allen wichtigen Varianten, prüft PDF/A und die beiden Release-Zips und veröffentlicht bei einem Tag v* ein Release.
+# Baut die Vorlage in allen wichtigen Varianten (Standard PDF/A-2b, je Engine und Sprache eine Variante ohne), prüft die PDFs mit veraPDF und das Release-Zip und veröffentlicht bei einem Tag v* ein Release.
 #
 # Release-Assets (die Overleaf-Vorlagengalerie holt nachts /releases/latest und erkennt die Dateien an diesen Mustern, je Muster genau ein Asset):
-#   dhbw-thesis-<tag>.zip, dhbw-thesis-<tag>.pdf       LaTeX-Vorlage   (^dhbw-thesis-.*\.zip$, ^dhbw-thesis-.*\.pdf$)
-#   dhbw-markdown-<tag>.zip, dhbw-markdown-<tag>.pdf   Markdown-Variante (^dhbw-markdown-.*\.zip$, ^dhbw-markdown-.*\.pdf$)
+#   dhbw-thesis-<tag>.zip, dhbw-thesis-<tag>.pdf   LaTeX-Vorlage und Beispiel-PDF (^dhbw-thesis-.*\.zip$, ^dhbw-thesis-.*\.pdf$)
 #
 # TeX Live ist auf das eingefrorene Image TL2025-historic festgelegt (geprüft mit `docker buildx imagetools inspect texlive/texlive:TL2025-historic`, Digest sha256:3d914d7a71f700f1f77a6f4a4b357f05254218befd0e2c3fed14e872475f63c5). Für ein neues TeX-Live-Jahr das Tag hier und in den Jobs unten anpassen.
 name: Build
@@ -29,7 +28,7 @@ jobs:
         lang: [de, en]
     steps:
       - uses: actions/checkout@v4
-      # Je Engine und Sprache: alle vier Arten der Arbeit mit und ohne Sperrvermerk, dazu font=serif/authoryear/index, das Markdown-Kapitel und PDF/A. Bricht bei LaTeX-Fehlern und undefinierten Verweisen oder Zitaten ab.
+      # Je Engine und Sprache: alle vier Arten der Arbeit mit und ohne Sperrvermerk, dazu font=serif/authoryear/index und das Markdown-Kapitel, alle als PDF/A, sowie eine Variante ohne PDF/A (PDFA=0). Bricht bei LaTeX-Fehlern und undefinierten Verweisen oder Zitaten ab.
       - name: Varianten bauen
         run: scripts/build-matrix.sh ${{ matrix.engine }} ${{ matrix.lang }}
       - name: PDFs hochladen
@@ -42,39 +41,42 @@ jobs:
             build/*/main.log
           if-no-files-found: ignore
 
-  # Prüft die PDF/A-Varianten (Zeile \DocumentMetadata in main.tex aktiviert) mit veraPDF, dem Referenzvalidator für PDF/A.
+  # Prüft alle Standard-PDFs (PDF/A-2b, alles außer *-ohne-pdfa) und das PDF des Release-Zips mit veraPDF, dem Referenzvalidator für PDF/A.
   pdfa:
     name: PDF/A prüfen (veraPDF)
-    needs: build
+    needs: [build, zips]
     runs-on: ubuntu-latest
     steps:
       - uses: actions/download-artifact@v4
         with:
           pattern: pdfs-*
           path: pdfs
+      - uses: actions/download-artifact@v4
+        with:
+          name: release-preview
+          path: pdfs/release
       - name: veraPDF
         run: |
           set -eu
-          files=$(cd pdfs && find . -path '*-pdfa/main.pdf' | sort)
-          test -n "$files"
-          docker run --rm -v "$PWD/pdfs":/pdfs -w /pdfs verapdf/cli:v1.30.4 --format text $files
+          test -f pdfs/release/dhbw-thesis-ci.pdf
+          files="$(cd pdfs && find . -name main.pdf ! -path '*-ohne-pdfa/*' | sort) ./release/dhbw-thesis-ci.pdf"
+          docker run --rm -v "$PWD/pdfs":/pdfs -w /pdfs verapdf/cli:v1.30.4 --format text $files | tee verapdf.txt
+          test "$(grep -c '^PASS ' verapdf.txt)" -eq "$(echo $files | wc -w)"
 
-  # Baut beide Release-Zips und kompiliert sie frisch entpackt wie auf Overleaf: mit LuaLaTeX (latexmkrc) und mit pdfLaTeX samt Shell-Escape (Overleafs Voreinstellung nach dem Hochladen).
+  # Baut das Release-Zip und kompiliert es frisch entpackt wie auf Overleaf: mit LuaLaTeX (latexmkrc) und mit pdfLaTeX samt Shell-Escape (Overleafs Voreinstellung nach dem Hochladen).
   zips:
-    name: Release-Zips prüfen
+    name: Release-Zip prüfen
     runs-on: ubuntu-latest
     container: texlive/texlive:TL2025-historic
     steps:
       - uses: actions/checkout@v4
-      - name: Zips erzeugen
+      - name: Zip erzeugen
         run: scripts/make-release-zip.sh ci
-      - name: Zips kompilieren
+      - name: Zip kompilieren
         run: |
           set -eu
-          for name in dhbw-thesis dhbw-markdown; do
-            scripts/check-zip.sh "dist/$name-ci.zip" "dist/$name-ci.pdf"
-            scripts/check-zip.sh "dist/$name-ci.zip" "" -pdf -shell-escape
-          done
+          scripts/check-zip.sh dist/dhbw-thesis-ci.zip dist/dhbw-thesis-ci.pdf
+          scripts/check-zip.sh dist/dhbw-thesis-ci.zip "" -pdf -shell-escape
       - uses: actions/upload-artifact@v4
         with:
           name: release-preview
@@ -90,14 +92,10 @@ jobs:
       contents: write
     steps:
       - uses: actions/checkout@v4
-      - name: Release-Zips erzeugen
+      - name: Release-Zip erzeugen
         run: scripts/make-release-zip.sh "${GITHUB_REF_NAME}"
-      - name: Zips frisch entpackt kompilieren und PDFs übernehmen
-        run: |
-          set -eu
-          for name in dhbw-thesis dhbw-markdown; do
-            scripts/check-zip.sh "dist/$name-${GITHUB_REF_NAME}.zip" "dist/$name-${GITHUB_REF_NAME}.pdf"
-          done
+      - name: Zip frisch entpackt kompilieren und PDF übernehmen
+        run: scripts/check-zip.sh "dist/dhbw-thesis-${GITHUB_REF_NAME}.zip" "dist/dhbw-thesis-${GITHUB_REF_NAME}.pdf"
       # Sofort veröffentlichen (kein Entwurf): Die Overleaf-Galerie übernimmt nachts das neueste Release und ignoriert Entwürfe.
       - name: Release veröffentlichen
         uses: softprops/action-gh-release@v2
@@ -106,5 +104,3 @@ jobs:
           files: |
             dist/dhbw-thesis-${{ github.ref_name }}.zip
             dist/dhbw-thesis-${{ github.ref_name }}.pdf
-            dist/dhbw-markdown-${{ github.ref_name }}.zip
-            dist/dhbw-markdown-${{ github.ref_name }}.pdf

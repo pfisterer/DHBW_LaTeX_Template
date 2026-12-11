@@ -2,8 +2,6 @@
 /.github export-ignore
 /scripts export-ignore
 /.gitattributes export-ignore
-# Die Markdown-Variante hat ein eigenes Zip (scripts/make-release-zip.sh)
-/starter-markdown export-ignore
 
 * text=auto eol=lf
 *.jpg binary

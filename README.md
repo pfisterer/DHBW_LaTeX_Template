@@ -2,7 +2,7 @@
 
 **English:** [English version below](#english)
 
-Vorlage für Projektarbeiten, Studienarbeiten, Bachelor- und Masterarbeiten an der Dualen Hochschule Baden-Württemberg. Sie läuft auf Overleaf und lokal, mit LuaLaTeX (Standard) oder pdfLaTeX, auf Deutsch und Englisch. Wer lieber in Markdown schreibt, nimmt die [Markdown-Variante](#markdown-variante).
+Vorlage für Projektarbeiten, Studienarbeiten, Bachelor- und Masterarbeiten an der Dualen Hochschule Baden-Württemberg. Sie läuft auf Overleaf und lokal, mit LuaLaTeX (Standard) oder pdfLaTeX, auf Deutsch und Englisch, und erzeugt standardmäßig PDF/A-2b. Kapitel lassen sich ganz oder teilweise auch [in Markdown schreiben](#kapitel-in-markdown).
 
 > **Die Vorlage ist ein Muster, keine offizielle Vorgabe der DHBW.** Maßgeblich sind die Richtlinien des jeweiligen Studiengangs und die Absprachen mit der Betreuung. Vor dem Einsatz ist der Abschnitt [Vor Verwendung prüfen](#vor-verwendung-prüfen) zu beachten.
 
@@ -93,9 +93,9 @@ Alle anderen Optionen gehen an KOMA-Script (`scrreprt`), z. B. `fontsize=11pt`, 
 
 **Abkürzungen** verwaltet das Paket `acronym` (`\ac{DHBW}`). Es braucht anders als `glossaries` kein zusätzliches Programm beim Kompilieren und funktioniert auf Overleaf ohne Einstellungen; ins Verzeichnis kommen nur verwendete Abkürzungen.
 
-## Kapitel in Markdown (optional)
+## Kapitel in Markdown
 
-Kapitel können auch in Markdown geschrieben werden. Das Beispiel `chapters/de/03-markdown.md` (englisch: `chapters/en/03-markdown.md`) wird in `main.tex` so eingebunden:
+Kapitel können ganz oder teilweise in Markdown geschrieben werden; Titelseite, Erklärung, Verzeichnisse und Literaturverzeichnis kommen weiterhin aus der Klasse. Das Beispielkapitel `chapters/de/03-markdown.md` (englisch: `chapters/en/03-markdown.md`) zeigt, was geht, und wird in `main.tex` so eingebunden:
 
 ```latex
 \dhbwmarkdown{chapters/\dhbwlang/03-markdown.md}
@@ -107,32 +107,26 @@ Dafür nutzt die Vorlage das LaTeX-Paket [markdown](https://ctan.org/pkg/markdow
 - **pdfLaTeX:** braucht Shell-Escape (`latexmk -shell-escape`). Auf Overleaf ist Shell-Escape aktiv; lokal ohne Shell-Escape überspringt die Vorlage mit `markdown=auto` die Markdown-Dateien und schreibt eine Warnung ins Log.
 - Wer eigene Kapitel in Markdown schreibt, setzt `markdown=true`: Dann bricht das Kompilieren mit einer klaren Meldung ab, statt das Kapitel stillschweigend wegzulassen.
 
+**Teilweise in Markdown:** Einzelne Kapitel sind `.md`-Dateien, die übrigen bleiben `.tex`-Dateien. Ein neues Markdown-Kapitel wird als `chapters/<name>.md` angelegt, beginnt mit `# Überschrift` und wird in `main.tex` an der gewünschten Stelle mit `\dhbwmarkdown{chapters/<name>.md}` statt `\input{...}` eingebunden.
+
+**Ganz in Markdown:** Alle Zeilen `\input{chapters/...}` in `main.tex` werden durch `\dhbwmarkdown{chapters/<name>.md}` ersetzt. Auch Kurzfassung, Danksagung und Anhänge können `.md`-Dateien sein, z. B. `\dhbwmarkdown{frontmatter/abstract.md}` statt `\input{frontmatter/\dhbwlang/abstract}`. Die Klassenoption `markdown=true` stellt sicher, dass kein Kapitel unbemerkt fehlt.
+
 Unterstützt werden u. a. Überschriften (`#` = Kapitel), Hervorhebungen, Listen, Pandoc-Zitate (`[@ME12, S. 18]`), Fußnoten (`^[...]`), Tabellen mit Beschriftung (Pipe-Tabellen), Codeblöcke mit Sprachangabe (gesetzt mit `listings`), Bilder (mit Titel `![Text](bild.pdf "Beschriftung")` als Abbildung mit Beschriftung im Abbildungsverzeichnis) und Überschriften-Kennungen (`{#sec:id}`) als Verweisziele. Einzelne LaTeX-Befehle lassen sich als Rohtext einbetten: `` `\ac{DHBW}`{=latex} ``.
 
 **Grenzen:** Abbildungen und Tabellen lassen sich aus Markdown nicht frei platzieren; Listen werden immer mit normalem Abstand gesetzt; nummerierte Formeln, Algorithmen und Abkürzungen gehen nur über eingebettetes LaTeX; Fehlermeldungen verweisen auf erzeugte Zwischendateien statt auf die `.md`-Datei. Für solche Inhalte ist ein Kapitel in LaTeX besser geeignet. Markdown- und LaTeX-Kapitel lassen sich beliebig mischen.
 
-## Markdown-Variante
+## PDF/A
 
-Für alle, die ganz in Markdown schreiben möchten, gibt es eine zweite, minimale Vorlage: `dhbw-markdown-<version>.zip` im [neuesten Release](https://github.com/pfisterer/DHBW_LaTeX_Template/releases/latest), im Repository im Ordner `starter-markdown/`. Kapitel und Kurzfassung sind `.md`-Dateien, Titelseite, Erklärung und Verzeichnisse kommen aus derselben Klasse `dhbw-thesis.cls`. Sie kompiliert mit LuaLaTeX ohne Shell-Escape (auf Overleaf: *Compiler* auf *LuaLaTeX* stellen; mit pdfLaTeX geht es dort dank Shell-Escape ebenfalls). Eine Anleitung liegt als `README.md` im Zip.
-
-Im Repository enthält `starter-markdown/` nur die eigenen Dateien der Variante; Klasse, `lang/`, `images/`, `metadata.tex`, `bibliography.bib`, `latexmkrc`, `LICENSE` und `NOTICE` fügt `scripts/make-release-zip.sh` aus dem Wurzelverzeichnis hinzu. Lokal wird sie so gebaut und geprüft:
-
-```sh
-scripts/make-release-zip.sh dev && scripts/check-zip.sh dist/dhbw-markdown-dev.zip dist/dhbw-markdown-dev.pdf
-```
-
-## PDF/A (optional)
-
-PDF/A ist das Format für die Langzeitarchivierung. Wenn Hochschule oder Firma es verlangen, wird in `main.tex` das `%` vor dieser Zeile entfernt (sie steht direkt über `\documentclass`):
+PDF/A ist das Format für die Langzeitarchivierung. Die Vorlage erzeugt standardmäßig PDF/A-2b, mit LuaLaTeX und mit pdfLaTeX. Dafür steht in `main.tex` direkt über `\documentclass` diese Zeile:
 
 ```latex
 \DocumentMetadata{pdfstandard=a-2b, pdfversion=1.7}
 ```
 
-Das PDF entspricht dann PDF/A-2b, mit LuaLaTeX und mit pdfLaTeX. Die Vorlage nutzt dafür die PDF-Verwaltung von LaTeX selbst (`\DocumentMetadata`), kein Zusatzpaket wie `pdfx`. Eine Klassenoption geht dafür nicht, weil `\DocumentMetadata` vor `\documentclass` stehen muss. Die CI prüft beide Engines mit dem Validator [veraPDF](https://verapdf.org/).
+Ohne PDF/A wird die Zeile mit `%` auskommentiert. Das ist nötig, wenn ein zusätzlich geladenes Paket mit `\DocumentMetadata` nicht zurechtkommt und das Kompilieren nach dem Hinzufügen des Pakets mit einem Fehler abbricht. Die Vorlage nutzt dafür die PDF-Verwaltung von LaTeX selbst (`\DocumentMetadata`), kein Zusatzpaket wie `pdfx`. Eine Klassenoption geht dafür nicht, weil `\DocumentMetadata` vor `\documentclass` stehen muss. Die CI prüft die PDFs beider Engines und die PDFs beider Release-Zips mit dem Validator [veraPDF](https://verapdf.org/) und baut je Engine zusätzlich eine Variante ohne PDF/A.
 
 - Andere Stufen: `pdfstandard=a-2u` (zusätzlich durchsuchbarer Unicode-Text) oder `pdfstandard=a-4` (dann ohne `pdfversion=1.7`, PDF/A-4 setzt PDF 2.0 voraus). `pdfversion=1.7` ist für PDF/A-2 nötig, weil LaTeX mit `\DocumentMetadata` sonst PDF 2.0 schreibt.
-- Eigene Abbildungen müssen PDF/A-tauglich sein: JPG und PNG in RGB oder Graustufen gehen, Bilder in CMYK nicht (in RGB umwandeln). Eingebundene PDFs brauchen eingebettete Schriften.
+- Eigene Abbildungen müssen PDF/A-tauglich sein: JPG und PNG in RGB oder Graustufen gehen, Bilder in CMYK nicht (in RGB umwandeln). Eingebundene PDFs brauchen eingebettete Schriften. LaTeX bricht bei solchen Dateien nicht ab: Das PDF entsteht, verletzt aber PDF/A, was erst eine Prüfung mit veraPDF zeigt.
 - Das Ergebnis lässt sich mit veraPDF prüfen, z. B. `docker run --rm -v "$PWD":/data verapdf/cli --format text /data/main.pdf`.
 
 ## Vor Verwendung prüfen
@@ -159,6 +153,10 @@ Die folgenden Punkte regeln die Richtlinien der DHBW bzw. des jeweiligen Studien
 
 **Das Markdown-Kapitel fehlt.** Mit pdfLaTeX ohne Shell-Escape wird es übersprungen. Abhilfe: mit LuaLaTeX (`latexmk`, auf Overleaf *Compiler: LuaLaTeX*) oder mit `-shell-escape` kompilieren.
 
+**Fehler beim Kompilieren nach dem Hinzufügen eines Pakets.** Manche Pakete kommen mit der PDF/A-Erzeugung über `\DocumentMetadata` nicht zurecht. Abhilfe: die Zeile `\DocumentMetadata{...}` in `main.tex` mit `%` auskommentieren; das PDF ist dann kein PDF/A mehr (siehe [PDF/A](#pdfa)).
+
+**Eingebundene PDFs oder Bilder verletzen PDF/A.** Abbildungen mit nicht eingebetteten Schriften oder in CMYK verletzen PDF/A, ohne dass LaTeX einen Fehler meldet. Abhilfe: Bilder in RGB umwandeln, PDFs mit eingebetteten Schriften erzeugen und das Ergebnis mit veraPDF prüfen (siehe [PDF/A](#pdfa)).
+
 **Ein Verzeichnis (z. B. Algorithmen) ist leer.** Die entsprechende `\listof...`-Zeile in `main.tex` löschen.
 
 **Umlaute in Quelltexten fehlen oder erzeugen Fehler.** Die Vorlage behandelt deutsche Umlaute in `listings`; für andere Sonderzeichen mit LuaLaTeX kompilieren.
@@ -169,7 +167,7 @@ Die folgenden Punkte regeln die Richtlinien der DHBW bzw. des jeweiligen Studien
 
 Änderungen stehen in [CHANGELOG.md](CHANGELOG.md). Die Vorlage steht unter der [Apache License 2.0](LICENSE); Autoren und Mitwirkende stehen in [NOTICE](NOTICE). Das DHBW-Logo ist davon ausgenommen. Die frühere LyX-Variante steht in Version 1.x bzw. in der Git-Historie.
 
-Fehler und Verbesserungsvorschläge nehmen wir gern als Issue oder Pull Request entgegen. Jede Änderung wird per GitHub Actions in allen Varianten kompiliert (de/en, LuaLaTeX/pdfLaTeX, alle Arten der Arbeit, mit und ohne Sperrvermerk, Markdown, PDF/A mit Prüfung durch veraPDF); dazu werden beide Release-Zips frisch entpackt gebaut. Lokal geht das mit Docker:
+Fehler und Verbesserungsvorschläge nehmen wir gern als Issue oder Pull Request entgegen. Jede Änderung wird per GitHub Actions in allen Varianten kompiliert (de/en, LuaLaTeX/pdfLaTeX, alle Arten der Arbeit, mit und ohne Sperrvermerk, Markdown, mit und ohne PDF/A, Prüfung durch veraPDF); dazu wird das Release-Zip frisch entpackt gebaut und das PDF mit veraPDF geprüft. Das Release-Zip lässt sich lokal mit `scripts/make-release-zip.sh dev && scripts/check-zip.sh dist/dhbw-thesis-dev.zip` bauen und prüfen. Lokal geht das mit Docker:
 
 ```sh
 docker run --rm -v "$PWD":/repo -w /repo texlive/texlive:TL2025-historic scripts/build-matrix.sh lualatex de
@@ -177,14 +175,12 @@ docker run --rm -v "$PWD":/repo -w /repo texlive/texlive:TL2025-historic scripts
 
 ### Releases
 
-Ein Tag `v*` (z. B. `v2.0.0`) erzeugt per GitHub Actions ein veröffentlichtes Release (kein Entwurf) mit vier Dateien. Die Namen bleiben in diesem Schema, damit automatische Abholer (z. B. die nächtliche Übernahme in die Overleaf-Vorlagengalerie über `/releases/latest`) sie finden; jedes Muster trifft genau eine Datei:
+Ein Tag `v*` (z. B. `v2.0.0`) erzeugt per GitHub Actions ein veröffentlichtes Release (kein Entwurf) mit zwei Dateien. Die Namen bleiben in diesem Schema, damit automatische Abholer (z. B. die nächtliche Übernahme in die Overleaf-Vorlagengalerie über `/releases/latest`) sie finden; jedes Muster trifft genau eine Datei:
 
 | Datei | Inhalt | Muster |
 |---|---|---|
 | `dhbw-thesis-<tag>.zip` | LaTeX-Vorlage, Overleaf-fertig | `^dhbw-thesis-.*\.zip$` |
 | `dhbw-thesis-<tag>.pdf` | daraus erzeugtes Beispiel-PDF | `^dhbw-thesis-.*\.pdf$` |
-| `dhbw-markdown-<tag>.zip` | Markdown-Variante, Overleaf-fertig | `^dhbw-markdown-.*\.zip$` |
-| `dhbw-markdown-<tag>.pdf` | daraus erzeugtes Beispiel-PDF | `^dhbw-markdown-.*\.pdf$` |
 
 ## English
 
@@ -192,11 +188,10 @@ LaTeX template for project reports, student research projects, bachelor and mast
 
 - **DHBW Overleaf service:** the DHBW runs its own Overleaf with login via the DHBW account, where this template is in the template gallery; access and guide at [dhbw.cloud](https://dhbw.cloud).
 - **Overleaf:** download `dhbw-thesis-<version>.zip` from the latest release, then *New Project → Upload Project*. `main.tex` is the main file. The Overleaf template gallery picks up the latest release every night.
-- **Markdown variant:** `dhbw-markdown-<version>.zip` is a minimal template with chapters in Markdown (LuaLaTeX, no shell escape), using the same class; source in `starter-markdown/`.
-- **Release assets:** `dhbw-thesis-<tag>.zip`, `dhbw-thesis-<tag>.pdf`, `dhbw-markdown-<tag>.zip`, `dhbw-markdown-<tag>.pdf`.
+- **Release assets:** `dhbw-thesis-<tag>.zip` (template) and `dhbw-thesis-<tag>.pdf` (example PDF).
 - **Engine:** LuaLaTeX is the default (`latexmk`); pdfLaTeX works too (`latexmk -pdf`). On Overleaf, set *Menu → Compiler → LuaLaTeX* after uploading the zip; uploads always start with the instance's default compiler.
 - **Local:** `latexmk`; requires `biber`.
 - **Edit:** `metadata.tex` (title page data via `\dhbwset{...}`), `chapters/`, `bibliography.bib`, `frontmatter/`. With `lang=en` the example chapters, abstract, acknowledgements, abbreviations and appendix are taken from the `en/` subfolders (`\input{chapters/\dhbwlang/...}`). Class options in the `\documentclass` line of `main.tex`: `lang=de|en`, `type=projektarbeit|studienarbeit|bachelorarbeit|masterarbeit`, `sperrvermerk=true|false`, `font=sans|serif`, `citestyle=...`, `autocite=inline|footnote`, `markdown=auto|true|false`, `index=true|false`.
-- **PDF/A:** uncomment `\DocumentMetadata{pdfstandard=a-2b, pdfversion=1.7}` above `\documentclass` in `main.tex` (works with LuaLaTeX and pdfLaTeX, checked with veraPDF in CI).
-- **Markdown chapters** via `\dhbwmarkdown{file.md}` work with LuaLaTeX out of the box and with pdfLaTeX only with `-shell-escape` (enabled on Overleaf).
+- **PDF/A:** PDF/A-2b is the default, via the line `\DocumentMetadata{pdfstandard=a-2b, pdfversion=1.7}` above `\documentclass` in `main.tex` (LuaLaTeX and pdfLaTeX, checked with veraPDF in CI). If an additional package fails to compile with it, comment out that line to get a regular PDF. Included PDFs without embedded fonts and CMYK images break PDF/A compliance without a LaTeX error; check the result with veraPDF.
+- **Markdown chapters:** chapters can be written fully or partly in Markdown and are included with `\dhbwmarkdown{chapters/<name>.md}` instead of `\input{...}`; the example chapter `chapters/en/03-markdown.md` shows what works (citations, footnotes, tables and images with captions, code blocks, embedded LaTeX). This works with LuaLaTeX out of the box and with pdfLaTeX only with `-shell-escape` (enabled on Overleaf); set `markdown=true` so that a missing chapter stops compilation.
 - **License:** Apache 2.0 (see `LICENSE` and `NOTICE`); the DHBW logo is excluded.

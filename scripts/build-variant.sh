@@ -4,7 +4,7 @@
 #   scripts/build-variant.sh <name> <pdflatex|lualatex> "<Klassenoptionen>" [weitere latexmk-Argumente]
 #   Leere Klassenoptionen ("") übernehmen die Optionen aus main.tex.
 #   z. B. scripts/build-variant.sh en-master lualatex "lang=en, type=masterarbeit, sperrvermerk=true"
-#   PDFA=1 scripts/build-variant.sh pdfa lualatex ""   aktiviert die Zeile \DocumentMetadata in main.tex (PDF/A)
+#   PDFA=0 scripts/build-variant.sh ohne-pdfa lualatex ""   kommentiert die Zeile \DocumentMetadata in main.tex aus (ohne PDF/A); Standard ist PDF/A wie in main.tex
 #
 # Ergebnis: build/<name>/main.pdf. Der Exit-Code ist ungleich 0 bei LaTeX-Fehlern sowie bei undefinierten Verweisen oder Zitaten.
 set -euo pipefail
@@ -17,10 +17,11 @@ rm -rf "$dir"; mkdir -p "$dir"
 # Nur die Dateien der Vorlage kopieren (wie im Release-Zip), keine Build-Artefakte
 (cd "$root" && git -c safe.directory="$root" ls-files -co --exclude-standard -- . ':!build' ':!.github' ':!scripts' | tar cf - -T -) | tar xf - -C "$dir"
 
-# PDFA=1: die auskommentierte Zeile \DocumentMetadata{pdfstandard=...} in main.tex aktivieren
-if [ "${PDFA:-0}" = 1 ]; then
-  perl -pi -e 's/^% (\\DocumentMetadata\{)/$1/' "$dir/main.tex"
-  grep -q '^\\DocumentMetadata{' "$dir/main.tex" || { echo "Zeile \\DocumentMetadata nicht gefunden" >&2; exit 2; }
+# Standard (PDFA=1): PDF/A wie in main.tex, die Zeile \DocumentMetadata{pdfstandard=...} muss aktiv sein. PDFA=0: die Zeile auskommentieren.
+grep -q '^\\DocumentMetadata{' "$dir/main.tex" || { echo "Aktive Zeile \\DocumentMetadata in main.tex nicht gefunden" >&2; exit 2; }
+if [ "${PDFA:-1}" = 0 ]; then
+  perl -pi -e 's/^(\\DocumentMetadata\{)/% $1/' "$dir/main.tex"
+  ! grep -q '^\\DocumentMetadata{' "$dir/main.tex" || { echo "Zeile \\DocumentMetadata konnte nicht auskommentiert werden" >&2; exit 2; }
 fi
 
 # Leere Optionen ("") lassen main.tex unverändert

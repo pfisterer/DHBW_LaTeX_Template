@@ -2,8 +2,8 @@
 # Entpackt ein Release-Zip in ein frisches Verzeichnis (wie beim Hochladen auf Overleaf), kompiliert main.tex und prüft auf Fehler und undefinierte Verweise.
 #
 #   scripts/check-zip.sh <zip> [pdf-ziel] [weitere latexmk-Argumente]
-#   z. B. scripts/check-zip.sh dist/dhbw-markdown-v2.0.0.zip dist/dhbw-markdown-v2.0.0.pdf
-#         scripts/check-zip.sh dist/dhbw-markdown-v2.0.0.zip "" -pdf -shell-escape   (wie Overleaf mit pdfLaTeX)
+#   z. B. scripts/check-zip.sh dist/dhbw-thesis-v2.0.0.zip dist/dhbw-thesis-v2.0.0.pdf
+#         scripts/check-zip.sh dist/dhbw-thesis-v2.0.0.zip "" -pdf -shell-escape   (wie Overleaf mit pdfLaTeX)
 # Ohne weitere Argumente gilt die latexmkrc aus dem Zip (LuaLaTeX).
 set -euo pipefail
 

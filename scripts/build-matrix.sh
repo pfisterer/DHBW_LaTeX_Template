@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Baut alle Arten der Arbeit mit und ohne Sperrvermerk für eine Engine und eine Sprache (wird von der CI genutzt).
+# Baut alle Arten der Arbeit mit und ohne Sperrvermerk für eine Engine und eine Sprache (wird von der CI genutzt). Alle Varianten sind PDF/A wie in main.tex, außer <engine>-<lang>-ohne-pdfa (PDFA=0).
 #
 #   scripts/build-matrix.sh <pdflatex|lualatex> <de|en>
 set -uo pipefail
@@ -17,9 +17,9 @@ done
 "$here/build-variant.sh" "$engine-$lang-serif-authoryear-index" "$engine" "lang=$lang, font=serif, citestyle=authoryear, autocite=footnote, index=true" || failed=1
 if [ "$engine" = lualatex ]; then
   "$here/build-variant.sh" "$engine-$lang-markdown" "$engine" "lang=$lang, markdown=true" || failed=1
-  PDFA=1 "$here/build-variant.sh" "$engine-$lang-pdfa" "$engine" "lang=$lang, markdown=true" || failed=1
+  PDFA=0 "$here/build-variant.sh" "$engine-$lang-ohne-pdfa" "$engine" "lang=$lang, markdown=true" || failed=1
 else
   "$here/build-variant.sh" "$engine-$lang-markdown" "$engine" "lang=$lang, markdown=true" -shell-escape || failed=1
-  PDFA=1 "$here/build-variant.sh" "$engine-$lang-pdfa" "$engine" "lang=$lang, markdown=true" -shell-escape || failed=1
+  PDFA=0 "$here/build-variant.sh" "$engine-$lang-ohne-pdfa" "$engine" "lang=$lang, markdown=true" -shell-escape || failed=1
 fi
 exit $failed
