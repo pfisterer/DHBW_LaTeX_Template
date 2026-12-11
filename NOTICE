@@ -1,0 +1,24 @@
+DHBW LaTeX Template (dhbw-thesis)
+Copyright 2015-2026 Bernhard Drabant, Dennis Pfisterer, Julian Reichwald and contributors
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+Authors:
+  Prof. Dr. Bernhard Drabant
+  Prof. Dr. Dennis Pfisterer
+  Prof. Dr. Julian Reichwald
+
+Contributors (from the Git history and the forks whose changes were incorporated):
+  Sebastian Ritterbusch
+  Niko Lockenvitz
+  Maximilian Graf
+  Till Becker
+  Marcel Märtens
+  Michael Spengler
+  Luca (pachisi456)
+  Malte Richert (pull request #10)
+  Duc (ducdhbw, fixes for error-free compilation)
+  Noah (trioxtron, dhbw_latex_cleaned)
+
+Third-party material that is NOT covered by the Apache License:
+  images/dhbw-logo.jpg is a logo of the Duale Hochschule Baden-Württemberg. It is included only so that the title page shows the intended layout; its use is governed by the DHBW. Replace it with the current official logo of your location.
