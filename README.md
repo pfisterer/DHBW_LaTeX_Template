@@ -1,68 +1,157 @@
-# LaTeX-Template for Project and Bachelor Theses at DHBW Mannheim / Business Informatics
+# LaTeX-Vorlage für wissenschaftliche Arbeiten an der DHBW
 
-This GitHub repository provides instructions, best practices, and a __template__ for writing a project or bachelor thesis at the Department of Business Informatics at DHBW Mannheim.
+Vorlage für Projektarbeiten, Studienarbeiten, Bachelor- und Masterarbeiten an der Dualen Hochschule Baden-Württemberg. Sie läuft auf Overleaf und lokal, mit pdfLaTeX und LuaLaTeX, auf Deutsch und Englisch.
 
-## General Notes
-* __The template is just a sample!__ Please adapt it to your requirements which you agree upon with your scientific advisor. E. g. adapt citation style, page margins, etc.
-* Always use the latest version of this template.
-* The template is written for a thesis in German, but can be adapted easily to other languages.
-* The template is written in pure LaTeX. It requires **basic knowledge of LaTeX**. Please get used to it *before* you start writing.
-* If you prefer to work with other type setting systems, you should nonetheless consider the document **`master.pdf`** as guideline for the general structure of your project or bachelor thesis.
+> **Die Vorlage ist ein Muster, keine offizielle Vorgabe der DHBW.** Maßgeblich sind die Richtlinien eures Studiengangs und die Absprachen mit eurer Betreuung. Lest vor dem Einsatz den Abschnitt [Vor Verwendung prüfen](#vor-verwendung-prüfen).
 
-## Installation Instructions
+*English summary: see [below](#english).*
 
-### Prerequisites
+## Schnellstart
 
-First, you need a working LaTeX installation. Please find an appropriate one for your operating system, e. g.
+### Overleaf
 
-* Windows, Mac, Linux: [TexLive](http://www.tug.org/texlive/) (included in most Linux distributions)
-* Windows: [MikTex](http://www.miktex.org)
-* Mac: [MacTex](http://www.tug.org/mactex/index.html)
+1. Ladet die Datei `dhbw-thesis-<version>.zip` aus den [Releases](https://github.com/pfisterer/DHBW_LaTeX_Template/releases) herunter (oder wählt die Vorlage in der Vorlagengalerie eurer Overleaf-Instanz, sofern dort angeboten).
+2. In Overleaf: *Neues Projekt* → *Projekt hochladen* → Zip-Datei auswählen.
+3. Kompilieren. Overleaf erkennt `main.tex` als Hauptdatei und führt `biber` automatisch aus.
 
-Next, you need a LaTeX Editor. Any text editor (e.g. vi/vim, atom, sublime etc.) will do the job. However, there are some LaTeX editors which support writing LaTeX-domuments and which are tested with the template:
+Für Markdown-Kapitel ohne Einschränkungen stellt ihr im Menü unter *Compiler* auf *LuaLaTeX* um (siehe [Markdown](#kapitel-in-markdown-optional)).
 
-* [TexStudio](http://www.texstudio.org) (platform independent, recommended)
-* [TexShop](http://pages.uoregon.edu/koch/texshop/) (Mac only)
+### Lokal
 
-Alternatively, you may choose the LyX graphical editor, which allows you to use all LaTeX features, but simplifies some tasks by its graphical user interface. This still needs a fully working LaTeX installation.
+Ihr braucht eine aktuelle TeX-Distribution mit `latexmk` und `biber`: [TeX Live](https://tug.org/texlive/) (Linux, Windows), [MacTeX](https://tug.org/mactex/) (macOS) oder [MiKTeX](https://miktex.org/) (Windows).
 
-* [LyX](https://www.lyx.org) (platform independent)
+```sh
+latexmk              # PDF mit pdfLaTeX (main.pdf)
+latexmk -lualatex    # PDF mit LuaLaTeX
+latexmk -pvc         # bei jeder Änderung neu bauen
+latexmk -c           # Hilfsdateien löschen
+```
 
-### Template Installation
+Die Einstellungen dafür stehen in `latexmkrc`.
 
-Clone/download the template or the complete GitHup repository to your local environment and unpack it to a directory of your choice. 
+**VS Code:** Installiert die Erweiterung [LaTeX Workshop](https://marketplace.visualstudio.com/items?itemName=James-Yu.latex-workshop) und öffnet den Ordner. Das Rezept *latexmk* baut die Arbeit samt Literaturverzeichnis. **TeXstudio:** Stellt unter *Optionen → TeXstudio konfigurieren → Erzeugen* als Standard-Bibliographieprogramm `biber` ein, nicht `bibtex`.
 
-**Important:** Instead of BibTeX, the template uses the newer BibLaTeX/Biber combination. Please adjust your LaTeX environment accordingly when you get strange errors referring to the bibliography, since most editors default to BibTeX.
+## Was ihr wo ändert
 
-## Explanation of the LaTeX template
+| Datei / Ordner | Inhalt | Ändern? |
+|---|---|---|
+| `main.tex` | Klassenoptionen in der ersten Zeile, Reihenfolge der Kapitel | ja, wenige Zeilen |
+| `metadata.tex` | Titel, Name, Matrikelnummer, Firma, Betreuung, Zeitraum | ja |
+| `chapters/` | eure Kapitel, eine Datei pro Kapitel | ja |
+| `bibliography.bib` | Literaturdatenbank | ja |
+| `frontmatter/` | Kurzfassung, Danksagung, Abkürzungen | ja |
+| `appendix/` | Anhänge | bei Bedarf |
+| `images/` | Abbildungen, Firmen- und Hochschullogo | bei Bedarf |
+| `lang/` | Texte der Titelseite, Ehrenwörtliche Erklärung, Sperrvermerk (de/en) | nur nach Vorgabe eures Studiengangs |
+| `dhbw-thesis.cls` | Gestaltung | normalerweise nicht |
 
-In the LaTeX directory, the file **`master.tex`** is the LaTeX root file which can be compiled directly. All other `.tex`-files are incuded there. 
+Die Angaben in `metadata.tex` setzt ihr als Schlüssel-Wert-Paare:
 
-The template files are commented in detail. Moreover, there is an instruction document **`anleitung.tex`** (in German) which explains the basic usage of the template.
+```latex
+\dhbwset{
+  titel          = {Analyse von Lieferketten mit Graphdatenbanken},
+  autor          = {Erika Musterfrau},
+  matrikelnummer = {1234567},
+  kurs           = {WWI23A},
+  standort       = {Mannheim},
+  studiengang    = {Wirtschaftsinformatik},
+  firma          = {Beispiel AG},
+  betreuer       = {Prof.\ Dr.\ Max Mustermann},
+  bearbeitungszeitraum = {01.06.2026 -- 31.08.2026},
+}
+```
 
-Read the comments in all the `.tex`-files carefully, since you'll likely need to modify configurations and content, e.g. for disabling unused parts like the *List of Algorithms* etc. The file **`config.tex`** includes relevant packages and provides a great portion of configuration settings. Nearly every property or characteristic can be configured/modified/addee here, beginning from page layout, header and footer, citation style etc. *If needed read the LaTeX package documentations at [CTAN](http://www.ctan.org)!*
+Leere Angaben (`gutachter = {}`) erscheinen nicht auf der Titelseite. Verfügbare Schlüssel: `titel`, `untertitel`, `autor`, `matrikelnummer`, `kurs`, `standort`, `studiengang`, `studienrichtung`, `studiengangsleitung`, `firma`, `abteilung`, `betreuer` (wissenschaftliche Betreuung), `firmenbetreuer`, `gutachter`, `bearbeitungszeitraum`, `abgabedatum`, `firmenlogo`, `hochschullogo`, `art` (eigene Bezeichnung der Arbeit, z. B. „Projektarbeit 2“). Englische Aliasse: `title`, `subtitle`, `author`, `location`, `company`.
 
-Adapt in the `.tex`-files, in particular in `master.tex` and `config.tex`, especially all parts which are marked with **`@stud`**.
+Ein neues Kapitel legt ihr als `chapters/<name>.tex` an (beginnend mit `\chapter{...}`) und bindet es in `main.tex` mit `\input{chapters/<name>}` ein.
 
-Citation examples are included in the file **`bibliography.bib`** -- articles, books, online references, etc.
+## Optionen der Klasse
 
-Acronyms will be maintained in file **`acronyms.tex`**.
+```latex
+\documentclass[lang=de, type=bachelorarbeit, sperrvermerk=false]{dhbw-thesis}
+```
 
-The acronyms list will then be generated automatically from this file upon compilation with LaTeX. Also lists of figures, tables, coding sections, algorithms will be generated automaticvally during LaTeX compilation if these items are properly captioned in the running text of your thesis -- see LaTeX instructions for details. 
+| Option | Werte (Standard fett) | Wirkung |
+|---|---|---|
+| `lang` | **`de`**, `en` | Sprache von Titelseite, Erklärung, Verzeichnisnamen, Silbentrennung |
+| `type` | `projektarbeit`, `studienarbeit`, **`bachelorarbeit`**, `masterarbeit` | Bezeichnung auf der Titelseite |
+| `sperrvermerk` | `true`, **`false`** | Sperrvermerk ausgeben |
+| `font` | **`sans`**, `serif` | Grundschrift ohne oder mit Serifen |
+| `citestyle` | **`numeric`**, `ieee`, `alphabetic`, `authoryear`, `apa`, … | biblatex-Zitierstil |
+| `autocite` | **`inline`**, `footnote` | wie `\autocite` zitiert |
+| `markdown` | **`auto`**, `true`, `false` | Markdown-Dateien einbinden (siehe unten) |
+| `index` | `true`, **`false`** | Stichwortverzeichnis |
 
-The GitHub bundle contains sample chapter and appendix files which may be adapted or extended. Additional chapter and appendix files can be provided and included in the `master.tex` file.
+Alle anderen Optionen gehen an KOMA-Script (`scrreprt`), z. B. `fontsize=11pt`, `twoside` oder `BCOR=8mm`.
 
-If you want to use a logo of your company replace the graphics file **`firmenlogo.jpg`** in folder `./img` by the logo of your company. Adjust the size of the logo by setting the scale factor of the image in **`titlepage.tex`**.
+**Sperrvermerk:** Setzt ihn nur bei berechtigtem Bedarf und nach Absprache mit eurer Firma. Arbeiten mit Sperrvermerk dürfen nicht für weitere wissenschaftliche Zwecke außerhalb des Firmenkontexts oder zur Publikation verwendet werden. Wir empfehlen, wenn möglich, auf den Sperrvermerk zu verzichten.
 
-**Remark**
-* The template `master.tex` will be used for the preparation of scientific theses
-* Templates for other kinds of scientific papers, articles, monographs, etc. can be found in repositories of scientific journals or for instance here:
-  * https://www.latextemplates.com/
-  * https://www.overleaf.com/latex/templates
-  * https://github.com/pmichaillat/latex-paper
+**Abkürzungen** verwaltet das Paket `acronym` (`\ac{DHBW}`). Es braucht anders als `glossaries` kein zusätzliches Programm beim Kompilieren und funktioniert auf Overleaf ohne Einstellungen; ins Verzeichnis kommen nur verwendete Abkürzungen.
 
-## Explanation of the LyX template
+## Kapitel in Markdown (optional)
 
-For editing via the LyX graphical editor see the **`thesis.lyx`** template file in the LyX directory, which includes the acronyms and configs of above LaTeX template in the document and settings. 
+Kapitel können auch in Markdown geschrieben werden. Das Beispiel `chapters/03-markdown-beispiel.md` wird in `main.tex` so eingebunden:
 
-The citations are included in the file **`bibliography.bib`** -- articles, books, online references, etc.
+```latex
+\dhbwmarkdown{chapters/03-markdown-beispiel.md}
+```
+
+Dafür nutzt die Vorlage das LaTeX-Paket [markdown](https://ctan.org/pkg/markdown):
+
+- **LuaLaTeX:** funktioniert ohne weitere Einstellungen (empfohlen).
+- **pdfLaTeX:** braucht Shell-Escape (`latexmk -shell-escape`). Auf Overleaf ist Shell-Escape aktiv; lokal ohne Shell-Escape überspringt die Vorlage mit `markdown=auto` die Markdown-Dateien und schreibt eine Warnung ins Log.
+- Wer eigene Kapitel in Markdown schreibt, setzt `markdown=true`: Dann bricht das Kompilieren mit einer klaren Meldung ab, statt das Kapitel stillschweigend wegzulassen.
+
+Unterstützt werden u. a. Überschriften (`#` = Kapitel), Hervorhebungen, Listen, Pandoc-Zitate (`[@ME12, S. 18]`), Fußnoten (`^[...]`), Tabellen mit Beschriftung (Pipe-Tabellen), Codeblöcke mit Sprachangabe (gesetzt mit `listings`), Bilder und Überschriften-Kennungen (`{#sec:id}`) als Verweisziele. Einzelne LaTeX-Befehle bettet ihr als Rohtext ein: `` `\ac{DHBW}`{=latex} ``.
+
+**Grenzen:** Abbildungen und Tabellen lassen sich aus Markdown nicht frei platzieren und nicht mit eigenem Label versehen; nummerierte Formeln, Algorithmen und Abkürzungen gehen nur über eingebettetes LaTeX; Fehlermeldungen verweisen auf erzeugte Zwischendateien statt auf die `.md`-Datei. Für solche Inhalte schreibt ihr das Kapitel besser in LaTeX. Markdown- und LaTeX-Kapitel lassen sich beliebig mischen.
+
+## Vor Verwendung prüfen
+
+Die folgenden Punkte regeln die Richtlinien der DHBW bzw. eures Studiengangs. Die Vorlage übernimmt hier unverändert die Inhalte der bisherigen Version; sie wurden **nicht** gegen aktuelle offizielle Vorgaben geprüft. Im Code sind die Stellen mit `TODO(DHBW-Richtlinien)` markiert.
+
+- **Ehrenwörtliche Erklärung:** Wortlaut (`lang/de.tex`), insbesondere ob eine Erklärung zur Nutzung von KI-Werkzeugen verlangt wird; ob eine englische Fassung (`lang/en.tex`, inoffizielle Übersetzung) zulässig ist.
+- **Sperrvermerk:** Wortlaut (`lang/de.tex`, `lang/en.tex`) und Position im Dokument.
+- **Titelseite:** Pflichtangaben, Bezeichnungen (z. B. „Wissenschaftliche(r) Betreuer(in)“), Bezeichnung der Art der Arbeit, englische Bezeichnungen, Logos und deren Größe (`dhbw-thesis.cls`, `metadata.tex`).
+- **Logo:** `images/dhbw-logo.jpg` ist das bisherige Logo des Standorts Mannheim; verwendet das aktuelle offizielle Logo eures Standorts.
+- **Seitenränder und Satzspiegel:** Textblock 159 mm × 251 mm wie bisher (`dhbw-thesis.cls`).
+- **Schrift und Schriftgröße:** serifenlose Latin Modern, 12 pt (`font=serif` für Serifenschrift).
+- **Zeilenabstand:** 1,5-zeilig ab der Kurzfassung, Literaturverzeichnis einzeilig (`main.tex`).
+- **Zitierstil:** numerisch, im Text (`citestyle`, `autocite`).
+- **Reihenfolge der Teile:** Titelseite, Erklärung, Sperrvermerk, Danksagung, Verzeichnisse, Abkürzungen, Kurzfassung, Text, Anhang, Literaturverzeichnis (`main.tex`).
+
+## Häufige Fragen und Probleme
+
+**Das Literaturverzeichnis ist leer oder es erscheinen Schlüssel statt Zitaten.** Es wurde `bibtex` statt `biber` ausgeführt oder nur ein LaTeX-Lauf gemacht. Nutzt `latexmk` bzw. stellt den Editor auf `biber` um. Löscht bei hartnäckigen Problemen die Hilfsdateien (`latexmk -c`, auf Overleaf: *Logs* → *Clear cached files*).
+
+**`Citation 'xyz' undefined`.** Der Schlüssel fehlt in `bibliography.bib` oder ist falsch geschrieben (Groß-/Kleinschreibung zählt).
+
+**Fragezeichen statt Nummern bei Verweisen.** Noch einmal kompilieren; `latexmk` macht das automatisch. Bleiben sie, ist das `\label` falsch geschrieben.
+
+**Das Markdown-Kapitel fehlt.** Mit pdfLaTeX ohne Shell-Escape wird es übersprungen. Kompiliert mit LuaLaTeX (`latexmk -lualatex`) oder mit `-shell-escape`.
+
+**Ein Verzeichnis (z. B. Algorithmen) ist leer.** Löscht die entsprechende `\listof...`-Zeile in `main.tex`.
+
+**Umlaute in Quelltexten fehlen oder erzeugen Fehler.** Die Vorlage behandelt deutsche Umlaute in `listings`; für andere Sonderzeichen kompiliert mit LuaLaTeX.
+
+**Ich möchte die Vorlage auf Englisch.** `lang=en` in `main.tex` setzen. Die Beispielkapitel bleiben deutsch; Überschriften der Verzeichnisse, Titelseite und Erklärung werden englisch.
+
+## Version, Lizenz, Mitwirkende
+
+Änderungen stehen in [CHANGELOG.md](CHANGELOG.md). Die Vorlage steht unter der [Apache License 2.0](LICENSE); Autoren und Mitwirkende stehen in [NOTICE](NOTICE). Das DHBW-Logo ist davon ausgenommen. Die frühere LyX-Variante und die Lehrmaterialien als PDF sind in Version 1.x bzw. in der Git-Historie enthalten.
+
+Fehler und Verbesserungsvorschläge nehmen wir gern als Issue oder Pull Request entgegen. Jede Änderung wird per GitHub Actions in allen Varianten (de/en, pdfLaTeX/LuaLaTeX, alle Arten der Arbeit, mit und ohne Sperrvermerk) kompiliert; lokal geht das mit Docker:
+
+```sh
+docker run --rm -v "$PWD":/repo -w /repo texlive/texlive:TL2025-historic scripts/build-matrix.sh pdflatex de
+```
+
+## English
+
+LaTeX template for project reports, student research projects, bachelor and master theses at the Baden-Wuerttemberg Cooperative State University (DHBW). It is a sample, not an official DHBW template: check the items listed under *Vor Verwendung prüfen* (declaration wording incl. AI tools, restriction notice, title page, logo, margins, font, line spacing, citation style, order of parts) against your programme's rules.
+
+- **Overleaf:** download `dhbw-thesis-<version>.zip` from the releases, then *New Project → Upload Project*. `main.tex` is the main file.
+- **Local:** `latexmk` (pdfLaTeX) or `latexmk -lualatex`; requires `biber`.
+- **Edit:** `metadata.tex` (title page data via `\dhbwset{...}`), `chapters/`, `bibliography.bib`, `frontmatter/`. Class options in the first line of `main.tex`: `lang=de|en`, `type=projektarbeit|studienarbeit|bachelorarbeit|masterarbeit`, `sperrvermerk=true|false`, `font=sans|serif`, `citestyle=...`, `autocite=inline|footnote`, `markdown=auto|true|false`, `index=true|false`.
+- **Markdown chapters** via `\dhbwmarkdown{file.md}` work with LuaLaTeX out of the box and with pdfLaTeX only with `-shell-escape` (enabled on Overleaf).
+- **License:** Apache 2.0 (see `LICENSE` and `NOTICE`); the DHBW logo is excluded.
