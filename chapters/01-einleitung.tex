@@ -1,0 +1,38 @@
+% !TEX root = ../main.tex
+\chapter{Einleitung}
+\label{chap:einleitung}
+
+Dieses Kapitel enthält die Einleitung eurer Arbeit. Typische Abschnitte sind Motivation, Problemstellung, Zielsetzung und der Aufbau der Arbeit. Die Beispielkapitel dieser Vorlage erklären nebenbei, wie ihr mit ihr arbeitet. Ersetzt sie nach und nach durch eure eigenen Inhalte.
+
+\section{Wie diese Vorlage aufgebaut ist}
+\label{sec:aufbau}
+
+Ihr arbeitet fast nur in wenigen Dateien (\autoref{tab:dateien}). Die Gestaltung (Titelseite, Ränder, Kopfzeilen, Verzeichnisse) steckt in der Klasse \texttt{dhbw-thesis.cls}, die ihr normalerweise nicht anfassen müsst.
+
+\begin{table}[htb]
+  \centering
+  \begin{tabular}{>{\ttfamily}l p{9cm}}
+    \toprule
+    \textnormal{\textbf{Datei / Ordner}} & \textbf{Inhalt} \\
+    \midrule
+    main.tex              & Hauptdatei: Klassenoptionen in der ersten Zeile, Reihenfolge der Kapitel \\
+    metadata.tex          & Titel, Name, Matrikelnummer, Firma, Betreuung, Zeitraum \\
+    chapters/             & Eure Kapitel, eine Datei pro Kapitel \\
+    bibliography.bib      & Literaturdatenbank (biblatex/biber) \\
+    frontmatter/          & Kurzfassung, Danksagung, Abkürzungen \\
+    appendix/             & Anhänge \\
+    images/               & Abbildungen und Logos \\
+    lang/                 & Texte für Titelseite, Erklärung und Sperrvermerk auf Deutsch und Englisch \\
+    \bottomrule
+  \end{tabular}
+  \caption{Dateien der Vorlage, die ihr kennen solltet}
+  \label{tab:dateien}
+\end{table}
+
+\section{Ein neues Kapitel anlegen}
+
+Legt im Ordner \texttt{chapters/} eine neue Datei an, z.\,B. \texttt{03-konzept.tex}, und beginnt sie mit \texttt{\textbackslash chapter\{Konzept\}}. Bindet sie dann in \texttt{main.tex} an der gewünschten Stelle mit \texttt{\textbackslash input\{chapters/03-konzept\}} ein. Die Nummerierung der Kapitel ergibt sich aus der Reihenfolge in \texttt{main.tex}, nicht aus dem Dateinamen.
+
+\section{Kompilieren}
+
+Die Vorlage funktioniert mit pdf\LaTeX{} und Lua\LaTeX. Das Literaturverzeichnis erzeugt \texttt{biber} (nicht das ältere \texttt{bibtex}). Am einfachsten übernimmt \texttt{latexmk} alle nötigen Durchläufe; Overleaf und die VS-Code-Erweiterung LaTeX Workshop nutzen es automatisch. Wie ihr lokal oder auf Overleaf startet, steht in der Datei \texttt{README.md}.
