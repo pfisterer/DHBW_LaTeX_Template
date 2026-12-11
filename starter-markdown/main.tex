@@ -1,0 +1,44 @@
+%% main.tex -- Hauptdatei der Markdown-Variante. Eure Kapitel schreibt ihr in Markdown (chapters/*.md), die Gestaltung übernimmt die Klasse dhbw-thesis.cls.
+%%
+%% Kompilieren mit LuaLaTeX (Standard in latexmkrc, auf Overleaf: Menü → Compiler → LuaLaTeX); Shell-Escape ist nicht nötig. Literatur mit biber.
+%%
+%% Was ihr wo ändert:
+%%   1. metadata.tex: Titel, Name, Firma, Betreuung usw.
+%%   2. chapters/*.md: eure Kapitel in Markdown; neue Kapitel bindet ihr unten mit \dhbwmarkdown{...} ein.
+%%   3. abstract.md (Kurzfassung), bibliography.bib (Literatur)
+%%   4. Die Zeile \documentclass: Sprache (lang=de oder en), Art der Arbeit (type) und Sperrvermerk. Alle Optionen stehen in README.md.
+%%
+%% PDF/A: Entfernt das %-Zeichen vor \DocumentMetadata in der nächsten Zeile.
+% \DocumentMetadata{pdfstandard=a-2b, pdfversion=1.7}
+\documentclass[lang=de, type=bachelorarbeit, sperrvermerk=false, markdown=true]{dhbw-thesis}
+
+\input{metadata}
+\addbibresource{bibliography.bib}
+
+\begin{document}
+
+\maketitle
+\frontmatter
+\dhbwerklaerung
+\dhbwsperrvermerk          % erscheint nur mit der Klassenoption sperrvermerk=true
+
+\tableofcontents
+\listoffigures
+\listoftables
+
+% TODO(DHBW-Richtlinien): Zeilenabstand 1,5 ab der Kurzfassung
+\onehalfspacing
+
+\addchap{\dhbwabstractname}
+\dhbwmarkdown{abstract.md}
+
+\mainmatter
+\dhbwmarkdown{chapters/01-einleitung.md}
+\dhbwmarkdown{chapters/02-hauptteil.md}
+\dhbwmarkdown{chapters/03-fazit.md}
+
+\backmatter
+\singlespacing
+\printbibliography
+
+\end{document}
