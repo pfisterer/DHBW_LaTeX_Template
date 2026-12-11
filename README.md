@@ -4,6 +4,8 @@ Vorlage für Projektarbeiten, Studienarbeiten, Bachelor- und Masterarbeiten an d
 
 > **Die Vorlage ist ein Muster, keine offizielle Vorgabe der DHBW.** Maßgeblich sind die Richtlinien eures Studiengangs und die Absprachen mit eurer Betreuung. Lest vor dem Einsatz den Abschnitt [Vor Verwendung prüfen](#vor-verwendung-prüfen).
 
+An der DHBW gibt es einen eigenen Overleaf-Service mit Anmeldung über das DHBW-Konto; dort steht die Vorlage in der Vorlagengalerie bereit und kompiliert ohne weitere Einstellungen mit LuaLaTeX. Zugang und Anleitung: [dhbw.cloud](https://dhbw.cloud).
+
 *English summary: see [below](#english).*
 
 ## Schnellstart
@@ -188,6 +190,7 @@ Ein Tag `v*` (z. B. `v2.0.0`) erzeugt per GitHub Actions ein veröffentlichtes R
 
 LaTeX template for project reports, student research projects, bachelor and master theses at the Baden-Wuerttemberg Cooperative State University (DHBW). It is a sample, not an official DHBW template: check the items listed under *Vor Verwendung prüfen* (declaration wording incl. AI tools, restriction notice, title page, logo, margins, font, line spacing, citation style, order of parts) against your programme's rules.
 
+- **DHBW Overleaf service:** the DHBW runs its own Overleaf with login via the DHBW account, where this template is in the template gallery; access and guide at [dhbw.cloud](https://dhbw.cloud).
 - **Overleaf:** download `dhbw-thesis-<version>.zip` from the latest release, then *New Project → Upload Project*. `main.tex` is the main file. The Overleaf template gallery picks up the latest release every night.
 - **Markdown variant:** `dhbw-markdown-<version>.zip` is a minimal template with chapters in Markdown (LuaLaTeX, no shell escape), using the same class; source in `starter-markdown/`.
 - **Release assets:** `dhbw-thesis-<tag>.zip`, `dhbw-thesis-<tag>.pdf`, `dhbw-markdown-<tag>.zip`, `dhbw-markdown-<tag>.pdf`.
