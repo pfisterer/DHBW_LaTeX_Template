@@ -1,0 +1,49 @@
+%% lang/de.tex -- deutsche Texte für dhbw-thesis.cls (wird mit lang=de geladen)
+%%
+%% TODO(DHBW-Richtlinien): Die Wortlaute der Ehrenwörtlichen Erklärung und des Sperrvermerks sowie die Bezeichnungen auf der Titelseite stammen unverändert aus der bisherigen Vorlage. Sie sind NICHT mit den aktuellen offiziellen Vorgaben der DHBW abgeglichen. Sie sind gegen die Prüfungsordnung und die Hinweise des Studiengangs zu prüfen (z. B. ob eine Erklärung zur Nutzung von KI-Werkzeugen verlangt wird) und hier anzupassen.
+
+% Bezeichnung der Hochschule; der Standort kommt aus metadata.tex (standort=...)
+\def\dhbw@university{Duale Hochschule Baden-Württemberg}
+
+% Art der Arbeit (Klassenoption type=...); eine abweichende Bezeichnung lässt sich in metadata.tex mit art={...} setzen
+\@namedef{dhbw@typename@projektarbeit}{Projektarbeit}
+\@namedef{dhbw@typename@studienarbeit}{Studienarbeit}
+\@namedef{dhbw@typename@bachelorarbeit}{Bachelorarbeit}
+\@namedef{dhbw@typename@masterarbeit}{Masterarbeit}
+
+% Beschriftungen der Titelseite
+\def\dhbw@label@studiengang{Studiengang}
+\def\dhbw@label@studienrichtung{Studienrichtung}
+\def\dhbw@label@autor{Verfasser(in)}
+\def\dhbw@label@matrikelnummer{Matrikelnummer}
+\def\dhbw@label@firma{Firma}
+\def\dhbw@label@abteilung{Abteilung}
+\def\dhbw@label@kurs{Kurs}
+\def\dhbw@label@studiengangsleitung{Studiengangsleiter(in)}
+\def\dhbw@label@betreuer{Wissenschaftliche(r) Betreuer(in)}
+\def\dhbw@label@firmenbetreuer{Firmenbetreuer(in)}
+\def\dhbw@label@gutachter{Gutachter(in)}
+\def\dhbw@label@bearbeitungszeitraum{Bearbeitungszeitraum}
+\def\dhbw@label@abgabedatum{Abgabedatum}
+
+% Ehrenwörtliche Erklärung
+\def\dhbw@erklaerungname{Ehrenwörtliche Erklärung}
+\def\dhbw@label@ortdatum{Ort, Datum}
+\def\dhbw@erklaerungtext{%
+Ich versichere hiermit, dass ich die vorliegende Arbeit mit dem Titel \enquote{\textit{\dhbw@titel}} selbstständig verfasst und keine anderen als die angegebenen Quellen und Hilfsmittel benutzt habe. Ich versichere zudem, dass die eingereichte elektronische Fassung mit der gedruckten Fassung übereinstimmt.%
+}
+
+% Sperrvermerk (nur mit sperrvermerk=true)
+\def\dhbw@sperrvermerkname{Sperrvermerk}
+\def\dhbw@sperrvermerktext{%
+Der Inhalt dieser Arbeit darf weder als Ganzes noch in Auszügen Personen außerhalb des Prüfungsprozesses und des Evaluationsverfahrens zugänglich gemacht werden, sofern keine anders lautende Genehmigung der Ausbildungsstätte vorliegt.%
+}
+
+% Verzeichnisse und Überschriften
+\def\dhbw@abstractname{Kurzfassung (Abstract)}
+\def\dhbw@danksagungname{Danksagung}
+\def\dhbw@acronymsname{Abkürzungsverzeichnis}
+\def\dhbw@lstlistingname{Quelltext}
+\def\dhbw@lstlistlistingname{Quelltextverzeichnis}
+\def\dhbw@algorithmname{Algorithmus}
+\def\dhbw@listalgorithmname{Algorithmenverzeichnis}

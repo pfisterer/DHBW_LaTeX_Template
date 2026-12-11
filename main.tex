@@ -1,0 +1,72 @@
+%% main.tex -- Hauptdatei der Arbeit. Diese Datei wird kompiliert (LuaLaTeX, alternativ pdfLaTeX; Literatur mit biber).
+%%
+%% Was wo geändert wird:
+%%   1. Die Zeile \documentclass unten: Sprache (lang), Art der Arbeit (type) und Sperrvermerk. Alle Optionen stehen in README.md und am Anfang von dhbw-thesis.cls.
+%%   2. metadata.tex: Titel, Name, Firma, Betreuung usw.
+%%   3. chapters/: die Kapitel. Neue Kapitel werden dort angelegt und unten mit \input eingebunden.
+%%   4. bibliography.bib (Literatur), frontmatter/<Sprache>/abbreviations.tex (Abkürzungen), frontmatter/<Sprache>/abstract.tex (Kurzfassung)
+%%
+%% Beispieltexte gibt es auf Deutsch und Englisch: \dhbwlang steht für die Sprache aus der Klassenoption lang (de oder en), \input{chapters/\dhbwlang/01-introduction} lädt also chapters/de/... bzw. chapters/en/....
+%%
+%% PDF/A-2b (Langzeitarchivierung) ist Standard, mit LuaLaTeX und pdfLaTeX. Die Zeile \DocumentMetadata muss vor \documentclass stehen. Kommt ein zusätzlich geladenes Paket damit nicht zurecht (Fehler beim Kompilieren nach dem Hinzufügen eines Pakets), lässt sich PDF/A abschalten, indem die nächste Zeile mit % auskommentiert wird. Details in README.md.
+\DocumentMetadata{pdfstandard=a-2b, pdfversion=1.7}
+\documentclass[lang=de, type=bachelorarbeit, sperrvermerk=false]{dhbw-thesis}
+
+\input{metadata}
+\addbibresource{bibliography.bib}
+
+% Eigene Pakete und Befehle lassen sich hier ergänzen, z. B. \usepackage{tikz}
+
+\begin{document}
+
+% ---------------------------------------------------------------------------
+% Vorspann: Titelseite, Erklärung, Verzeichnisse (römische Seitenzahlen)
+% TODO(DHBW-Richtlinien): Reihenfolge und Umfang des Vorspanns stammen aus der bisherigen Vorlage. Mit den Vorgaben des Studiengangs abgleichen.
+% ---------------------------------------------------------------------------
+\maketitle
+\frontmatter
+\dhbwerklaerung
+\dhbwsperrvermerk          % erscheint nur mit der Klassenoption sperrvermerk=true
+
+% Danksagung (optional, sonst die nächsten zwei Zeilen löschen)
+\addchap*{\dhbwdanksagungname}
+\input{frontmatter/\dhbwlang/acknowledgements}
+
+\tableofcontents
+% Nicht benötigte Verzeichnisse können gelöscht werden.
+\listoffigures
+\listoftables
+\lstlistoflistings
+\listofalgorithms
+
+\addchap{\acronymsname}
+\input{frontmatter/\dhbwlang/abbreviations}
+
+% TODO(DHBW-Richtlinien): Zeilenabstand 1,5 ab der Kurzfassung (wie in der bisherigen Vorlage)
+\onehalfspacing
+
+\addchap{\dhbwabstractname}
+\input{frontmatter/\dhbwlang/abstract}
+
+% ---------------------------------------------------------------------------
+% Hauptteil (arabische Seitenzahlen)
+% ---------------------------------------------------------------------------
+\mainmatter
+\input{chapters/\dhbwlang/01-introduction}
+\input{chapters/\dhbwlang/02-latex-basics}
+\dhbwmarkdown{chapters/\dhbwlang/03-markdown.md}  % optionales Kapitel in Markdown, siehe README
+\input{chapters/\dhbwlang/04-conclusion}
+
+% ---------------------------------------------------------------------------
+% Anhang, Literaturverzeichnis, Stichwortverzeichnis
+% TODO(DHBW-Richtlinien): Die bisherige Vorlage setzt den Anhang vor das Literaturverzeichnis.
+% ---------------------------------------------------------------------------
+\appendix
+\input{appendix/\dhbwlang/appendix-a}
+
+\backmatter
+\singlespacing
+\printbibliography
+\printindex                % nur mit der Klassenoption index=true
+
+\end{document}

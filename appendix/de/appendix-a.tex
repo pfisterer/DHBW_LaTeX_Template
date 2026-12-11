@@ -1,0 +1,11 @@
+% !TEX root = ../../main.tex
+\chapter{Beispiel-Anhang}
+\label{app:beispiel}
+
+Anhänge werden nach \texttt{\textbackslash appendix} in \texttt{main.tex} eingebunden und mit Buchstaben nummeriert (Anhang~\ref{app:beispiel}). Typische Inhalte sind umfangreiche Tabellen, Fragebögen, Interviewleitfäden oder längere Quelltexte.
+
+\section{Längerer Quelltext aus einer Datei}
+
+Statt Quelltext in die \LaTeX-Datei zu kopieren, lässt er sich mit \texttt{\textbackslash lstinputlisting} direkt aus einer Datei einlesen (Quelltext~\ref{lst:anhang}).
+
+\lstinputlisting[language=Python, caption={Beispielskript aus einer Datei}, label=lst:anhang]{appendix/example.py}

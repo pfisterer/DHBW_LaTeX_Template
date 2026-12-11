@@ -1,0 +1,142 @@
+% !TEX root = ../../main.tex
+\chapter{Example Chapter: The Most Important \LaTeX{} Tools}
+\label{chap:grundlagen}
+
+This chapter shows, with short examples, everything you need for a typical thesis. It is best to look at the source in \texttt{chapters/en/02-latex-basics.tex} next to the PDF.
+
+\section{Structure}
+\label{sec:gliederung}
+
+Besides \texttt{\textbackslash chapter} there are \texttt{\textbackslash section}, \texttt{\textbackslash subsection} and \texttt{\textbackslash subsubsection}. Avoid too deep a structure (e.\,g.\ a section 3.4.2.5). Separate paragraphs with a blank line, not with \texttt{\textbackslash\textbackslash}.
+
+\subsection{Lists}
+
+\begin{itemize}
+  \item Bulleted lists with \texttt{itemize},
+  \item numbered lists with \texttt{enumerate},
+  \item description lists with \texttt{description}.
+\end{itemize}
+
+\section{Cross-references}
+\label{sec:querverweise}
+
+Everything that has a number gets a name with \texttt{\textbackslash label\{...\}} and is referenced with a reference command. \LaTeX{} inserts the correct number and, thanks to \texttt{hyperref}, a clickable link:
+\begin{itemize}
+  \item \texttt{\textbackslash ref\{sec:gliederung\}} gives the number: Section~\ref{sec:gliederung},
+  \item \texttt{\textbackslash autoref\{sec:gliederung\}} adds the type: \autoref{sec:gliederung},
+  \item \texttt{\textbackslash vref\{tab:vergleich\}} adds the page if needed: Table~\vref{tab:vergleich},
+  \item \texttt{\textbackslash pageref\{fig:beispiel\}} gives only the page: page~\pageref{fig:beispiel}.
+\end{itemize}
+A prefix in the name has proven useful: \texttt{chap:}, \texttt{sec:}, \texttt{fig:}, \texttt{tab:}, \texttt{lst:}, \texttt{eq:}.
+
+\section{Citations and bibliography}
+\label{sec:zitieren}
+
+You maintain your sources in \texttt{bibliography.bib}; reference managers such as Zotero, Citavi or JabRef export this format. In the text you cite by the key of the entry. The bibliography automatically contains exactly the cited sources.
+
+\begin{itemize}
+  \item \texttt{\textbackslash autocite\{ME12\}}: \autocite{ME12}
+  \item with page \texttt{\textbackslash autocite[p.~18]\{ME12\}}: \autocite[p.~18]{ME12}
+  \item with pre- and postnote \texttt{\textbackslash autocite[cf.][p.~111\,ff.]\{TD15\}}: \autocite[cf.][p.~111\,ff.]{TD15}
+  \item several sources \texttt{\textbackslash autocites[p.~10]\{ME12\}[p.~120]\{TD15\}}: \autocites[p.~10]{ME12}[p.~120]{TD15}
+  \item author in the sentence: \texttt{\textbackslash textcite\{TD15\}} show that \dots{} becomes: \textcite{TD15} show that \dots
+  \item an online source \autocite{Borchers2015}, a standard \autocite{DIN69901-2} and a manual \autocite{Kohm2025}.
+\end{itemize}
+
+Use \texttt{\textbackslash autocite} consistently: then the citation style (numeric, author-year, footnotes) can be switched with the class options \texttt{citestyle} and \texttt{autocite} without changing the text. Clarify with your supervisor which style is required.
+
+\section{Quotation marks, quotations and footnotes}
+
+Set quotation marks with \texttt{\textbackslash enquote\{...\}} so that they match the language: \enquote{this is how it looks}. Set longer verbatim quotations as an indented block:
+
+\blockquote[{\cite[p.~42]{ME12}}]{A longer verbatim quotation is indented and set without quotation marks. The source follows directly after it.}
+
+Footnotes are created with \texttt{\textbackslash footnote\{...\}}.\footnote{This is a footnote.}
+
+\section{Abbreviations}
+\label{sec:abkuerzungen}
+
+Define abbreviations once in \texttt{frontmatter/en/abbreviations.tex} and use them with \texttt{\textbackslash ac\{...\}}. The first time, the long form appears, afterwards the short form: This template was developed at \ac{DHBW}. At \ac{DHBW}, theory and practice phases alternate. The list of abbreviations only contains abbreviations that appear in the text, such as \ac{API} and \ac{RDBMS} here.
+
+\section{Figures}
+\label{sec:abbildungen}
+
+Put figures into the folder \texttt{images/} and include them with \texttt{\textbackslash includegraphics}; you do not need to specify the folder or the file extension. Use vector graphics as PDF where possible, photos as JPG or PNG. Figures and tables are \enquote{floats}: \LaTeX{} places them where they fit well, so refer to them in the text with \autoref{fig:beispiel} instead of \enquote{the following figure}.
+
+\begin{figure}[htb]
+  \centering
+  \includegraphics[width=0.6\textwidth]{example-image-a}% example image from the package mwe; your images go into images/
+  \caption[Example figure]{Example figure with the source in the caption. The optional short title in square brackets appears in the list of figures.\\Source: adapted from \cite[p.~223]{TD15}}
+  \label{fig:beispiel}
+\end{figure}
+
+\section{Tables}
+\label{sec:tabellen}
+
+For tables use \texttt{tabular} with the rules from the package \texttt{booktabs} (\texttt{\textbackslash toprule}, \texttt{\textbackslash midrule}, \texttt{\textbackslash bottomrule}). You usually do not need vertical lines. The caption of a table is usually placed above it (\autoref{tab:vergleich}).
+
+\begin{table}[htb]
+  \centering
+  \caption{Comparison of two database systems}
+  \label{tab:vergleich}
+  \begin{tabular}{l l r}
+    \toprule
+    \textbf{System} & \textbf{Type} & \textbf{Licence costs (EUR)} \\
+    \midrule
+    System A & \ac{RDBMS}   & 0 \\
+    System B & Document store & 12,000 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\section{Source code}
+\label{sec:quelltexte}
+
+Set short commands in running text with \texttt{\textbackslash lstinline}, e.\,g.\ \lstinline[language=Python]|print("Hello")|. Longer source code goes into an \texttt{lstlisting} environment (\autoref{lst:apriori}) and appears in the list of listings. Include whole files with \texttt{\textbackslash lstinputlisting}, see Appendix~\ref{app:beispiel}.
+
+\begin{lstlisting}[language=Python, caption={Reading a data set with pandas}, label=lst:apriori]
+import pandas as pd
+
+# Read the data set and print the number of entries
+movie_data = pd.read_csv("movie_dataset.csv", header=None)
+print(len(movie_data))
+\end{lstlisting}
+
+\section{Equations}
+\label{sec:formeln}
+
+Equations in running text go between dollar signs, e.\,g.\ $a^2 + b^2 = c^2$. Set displayed, numbered equations with \texttt{equation} and refer to them with \texttt{\textbackslash eqref}, e.\,g.\ to \eqref{eq:mittelwert}:
+\begin{equation}
+  \bar{x} = \frac{1}{n} \sum_{i=1}^{n} x_i
+  \label{eq:mittelwert}
+\end{equation}
+\texttt{align} aligns multi-line calculations at the \texttt{\&}:
+\begin{align}
+  f(x) &= (x+1)^2 \nonumber \\
+       &= x^2 + 2x + 1 \label{eq:binom}
+\end{align}
+
+\section{Algorithms}
+\label{sec:algorithmen}
+
+Set pseudocode with the packages \texttt{algorithm} and \texttt{algpseudocode}. Individual lines can be referenced too, such as the loop in line~\ref{alg:euclid:while} of \autoref{alg:euclid}.
+
+\begin{algorithm}[htb]
+  \caption{Euclidean algorithm}
+  \label{alg:euclid}
+  \begin{algorithmic}[1]
+    \Procedure{Euclid}{$a,b$}\Comment{gcd of $a$ and $b$}
+      \State $r \gets a \bmod b$
+      \While{$r \neq 0$}\label{alg:euclid:while}
+        \State $a \gets b$
+        \State $b \gets r$
+        \State $r \gets a \bmod b$
+      \EndWhile
+      \State \Return $b$
+    \EndProcedure
+  \end{algorithmic}
+\end{algorithm}
+
+\section{Index (optional)}
+
+With the class option \texttt{index=true} the template creates an index. Mark entries in the text with \texttt{\textbackslash index\{term\}}\index{Index}. Without the option these commands are ignored.
