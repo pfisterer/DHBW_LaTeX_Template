@@ -36,7 +36,7 @@ Die Einstellungen dafür stehen in `latexmkrc`.
 
 | Datei / Ordner | Inhalt | Ändern? |
 |---|---|---|
-| `main.tex` | Klassenoptionen in der ersten Zeile, Reihenfolge der Kapitel | ja, wenige Zeilen |
+| `main.tex` | Klassenoptionen in der Zeile `\documentclass`, PDF/A, Reihenfolge der Kapitel | ja, wenige Zeilen |
 | `metadata.tex` | Titel, Name, Matrikelnummer, Firma, Betreuung, Zeitraum | ja |
 | `chapters/` | eure Kapitel, eine Datei pro Kapitel | ja |
 | `bibliography.bib` | Literaturdatenbank | ja |
@@ -107,6 +107,20 @@ Unterstützt werden u. a. Überschriften (`#` = Kapitel), Hervorhebungen, Listen
 
 **Grenzen:** Abbildungen und Tabellen lassen sich aus Markdown nicht frei platzieren und nicht mit eigenem Label versehen; nummerierte Formeln, Algorithmen und Abkürzungen gehen nur über eingebettetes LaTeX; Fehlermeldungen verweisen auf erzeugte Zwischendateien statt auf die `.md`-Datei. Für solche Inhalte schreibt ihr das Kapitel besser in LaTeX. Markdown- und LaTeX-Kapitel lassen sich beliebig mischen.
 
+## PDF/A (optional)
+
+PDF/A ist das Format für die Langzeitarchivierung. Wenn eure Hochschule oder Firma es verlangt, entfernt ihr in `main.tex` das `%` vor dieser Zeile (sie steht direkt über `\documentclass`):
+
+```latex
+\DocumentMetadata{pdfstandard=a-2b, pdfversion=1.7}
+```
+
+Das PDF entspricht dann PDF/A-2b, mit LuaLaTeX und mit pdfLaTeX. Die Vorlage nutzt dafür die PDF-Verwaltung von LaTeX selbst (`\DocumentMetadata`), kein Zusatzpaket wie `pdfx`. Eine Klassenoption geht dafür nicht, weil `\DocumentMetadata` vor `\documentclass` stehen muss. Die CI prüft beide Engines mit dem Validator [veraPDF](https://verapdf.org/).
+
+- Andere Stufen: `pdfstandard=a-2u` (zusätzlich durchsuchbarer Unicode-Text) oder `pdfstandard=a-4` (dann ohne `pdfversion=1.7`, PDF/A-4 setzt PDF 2.0 voraus). `pdfversion=1.7` ist für PDF/A-2 nötig, weil LaTeX mit `\DocumentMetadata` sonst PDF 2.0 schreibt.
+- Eigene Abbildungen müssen PDF/A-tauglich sein: JPG und PNG in RGB oder Graustufen gehen, Bilder in CMYK nicht (in RGB umwandeln). Eingebundene PDFs brauchen eingebettete Schriften.
+- Prüfen könnt ihr das Ergebnis mit veraPDF, z. B. `docker run --rm -v "$PWD":/data verapdf/cli --format text /data/main.pdf`.
+
 ## Vor Verwendung prüfen
 
 Die folgenden Punkte regeln die Richtlinien der DHBW bzw. eures Studiengangs. Die Vorlage übernimmt hier unverändert die Inhalte der bisherigen Version; sie wurden **nicht** gegen aktuelle offizielle Vorgaben geprüft. Im Code sind die Stellen mit `TODO(DHBW-Richtlinien)` markiert.
@@ -154,6 +168,7 @@ LaTeX template for project reports, student research projects, bachelor and mast
 - **Overleaf:** download `dhbw-thesis-<version>.zip` from the releases, then *New Project → Upload Project*. `main.tex` is the main file.
 - **Engine:** LuaLaTeX is the default (`latexmk`); pdfLaTeX works too (`latexmk -pdf`). On Overleaf, set *Menu → Compiler → LuaLaTeX* after uploading the zip; uploads always start with the instance's default compiler.
 - **Local:** `latexmk`; requires `biber`.
-- **Edit:** `metadata.tex` (title page data via `\dhbwset{...}`), `chapters/`, `bibliography.bib`, `frontmatter/`. Class options in the first line of `main.tex`: `lang=de|en`, `type=projektarbeit|studienarbeit|bachelorarbeit|masterarbeit`, `sperrvermerk=true|false`, `font=sans|serif`, `citestyle=...`, `autocite=inline|footnote`, `markdown=auto|true|false`, `index=true|false`.
+- **Edit:** `metadata.tex` (title page data via `\dhbwset{...}`), `chapters/`, `bibliography.bib`, `frontmatter/`. Class options in the `\documentclass` line of `main.tex`: `lang=de|en`, `type=projektarbeit|studienarbeit|bachelorarbeit|masterarbeit`, `sperrvermerk=true|false`, `font=sans|serif`, `citestyle=...`, `autocite=inline|footnote`, `markdown=auto|true|false`, `index=true|false`.
+- **PDF/A:** uncomment `\DocumentMetadata{pdfstandard=a-2b, pdfversion=1.7}` above `\documentclass` in `main.tex` (works with LuaLaTeX and pdfLaTeX, checked with veraPDF in CI).
 - **Markdown chapters** via `\dhbwmarkdown{file.md}` work with LuaLaTeX out of the box and with pdfLaTeX only with `-shell-escape` (enabled on Overleaf).
 - **License:** Apache 2.0 (see `LICENSE` and `NOTICE`); the DHBW logo is excluded.

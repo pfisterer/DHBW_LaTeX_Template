@@ -3,7 +3,7 @@
 %% Copyright 2015-2026 Bernhard Drabant, Dennis Pfisterer, Julian Reichwald und Mitwirkende (siehe NOTICE)
 %% Lizenz: Apache License 2.0 (siehe LICENSE)
 %%
-%% Diese Datei müsst ihr normalerweise NICHT ändern. Eure Angaben gehören in metadata.tex, eure Texte in chapters/. Die Optionen der Klasse setzt ihr in der ersten Zeile von main.tex, z. B.:
+%% Diese Datei müsst ihr normalerweise NICHT ändern. Eure Angaben gehören in metadata.tex, eure Texte in chapters/. Die Optionen der Klasse setzt ihr in der Zeile \documentclass in main.tex, z. B.:
 %%
 %%   \documentclass[lang=de, type=bachelorarbeit, sperrvermerk=false]{dhbw-thesis}
 %%
@@ -148,7 +148,7 @@
   \fi
 }
 \ifdhbw@markdown
-  \RequirePackage[citations,pipeTables,tableCaptions,fencedCode,notes,inlineNotes,smartEllipses,headerAttributes,rawAttribute]{markdown}
+  \RequirePackage[citations,pipeTables,tableCaptions,fencedCode,notes,inlineNotes,smartEllipses,headerAttributes,rawAttribute,tightLists=false]{markdown}% tightLists=false: Listen wie in LaTeX setzen (enge Listen bräuchten enumitem und scheitern mit \DocumentMetadata)
   % Codeblöcke mit Sprachangabe (```python) werden wie andere Quelltexte mit listings gesetzt.
   \newcommand*\dhbw@mdcode[2]{\def\dhbw@tempb{#2}\ifx\dhbw@tempb\@empty\lstinputlisting{#1}\else\lstinputlisting[language=#2]{#1}\fi}
   \markdownSetup{renderers={inputFencedCode={\dhbw@mdcode{#1}{#2}}}}
@@ -209,7 +209,8 @@
 % Zum Weiterverwenden im eigenen Text
 \newcommand*\dhbwtitel{\dhbw@titel}
 \newcommand*\dhbwautor{\dhbw@autor}
-\AtBeginDocument{\hypersetup{pdftitle={\dhbw@titel},pdfauthor={\dhbw@autor},pdfsubject={\dhbw@typename}}}
+% Titel, Autor und Sprache für die PDF-Eigenschaften (mit \DocumentMetadata auch in den XMP-Metadaten für PDF/A)
+\AtBeginDocument{\hypersetup{pdftitle={\dhbw@titel},pdfauthor={\dhbw@autor},pdfsubject={\dhbw@typename},pdflang={\dhbw@ifequal{\dhbw@lang}{en}{en}{de}}}}
 
 %% ---------------------------------------------------------------------------
 %% Sprachabhängige Texte aus lang/de.tex bzw. lang/en.tex
@@ -272,7 +273,7 @@
 %% Titelseite, Ehrenwörtliche Erklärung, Sperrvermerk
 %% ---------------------------------------------------------------------------
 % Eine Zeile im Angabenblock der Titelseite; leere Angaben werden weggelassen.
-\newcommand\dhbw@row[2]{\dhbw@ifempty{#2}{}{#1: \> #2\\[1.5mm]}}
+\newcommand\dhbw@row[2]{\dhbw@ifempty{#2}{}{#1: & #2\\[1.5mm]}}
 \newcommand\dhbw@logo[2]{\dhbw@ifempty{#2}{}{\includegraphics[#1]{#2}}}
 
 % TODO(DHBW-Richtlinien): Aufbau, Pflichtangaben und Logos der Titelseite stammen aus der bisherigen Vorlage. Bitte mit den Vorgaben eures Studiengangs abgleichen.
@@ -294,8 +295,7 @@
       \dhbw@ifempty{\dhbw@studienrichtung}{}{{\bfseries\dhbw@label@studienrichtung\ \dhbw@studienrichtung\par}}
       \vfill
       \begin{minipage}{\textwidth}
-        \begin{tabbing}
-          \dhbw@label@tabwidth: \hspace{0.85cm}\=\kill
+        \noindent\begin{tabular}{@{}l@{\hspace{0.85cm}}l@{}}
           \dhbw@row{\dhbw@label@autor}{\dhbw@autor}
           \dhbw@row{\dhbw@label@matrikelnummer}{\dhbw@matrikelnummer}
           \dhbw@row{\dhbw@label@firma}{\dhbw@firma}
@@ -307,7 +307,7 @@
           \dhbw@row{\dhbw@label@gutachter}{\dhbw@gutachter}
           \dhbw@row{\dhbw@label@bearbeitungszeitraum}{\dhbw@bearbeitungszeitraum}
           \dhbw@row{\dhbw@label@abgabedatum}{\dhbw@abgabedatum}
-        \end{tabbing}
+        \end{tabular}
       \end{minipage}
     \end{center}
   \end{titlepage}%

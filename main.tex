@@ -1,10 +1,13 @@
 %% main.tex -- Hauptdatei eurer Arbeit. Diese Datei wird kompiliert (LuaLaTeX, alternativ pdfLaTeX; Literatur mit biber).
 %%
 %% Was ihr wo ändert:
-%%   1. Diese erste Zeile: Sprache (lang), Art der Arbeit (type) und Sperrvermerk. Alle Optionen stehen in README.md und am Anfang von dhbw-thesis.cls.
+%%   1. Die Zeile \documentclass unten: Sprache (lang), Art der Arbeit (type) und Sperrvermerk. Alle Optionen stehen in README.md und am Anfang von dhbw-thesis.cls.
 %%   2. metadata.tex: Titel, Name, Firma, Betreuung usw.
 %%   3. chapters/: eure Kapitel. Neue Kapitel legt ihr dort an und bindet sie unten mit \input ein.
 %%   4. bibliography.bib (Literatur), frontmatter/abkuerzungen.tex (Abkürzungen), frontmatter/abstract.tex (Kurzfassung)
+%%
+%% PDF/A (z. B. für die Archivierung oder wenn eure Hochschule es für die elektronische Abgabe verlangt): Entfernt das %-Zeichen vor \DocumentMetadata in der nächsten Zeile (geht mit LuaLaTeX und pdfLaTeX). Die Zeile muss vor \documentclass stehen. Details in README.md.
+% \DocumentMetadata{pdfstandard=a-2b, pdfversion=1.7}
 \documentclass[lang=de, type=bachelorarbeit, sperrvermerk=false]{dhbw-thesis}
 
 \input{metadata}

@@ -4,6 +4,7 @@
 #   scripts/build-variant.sh <name> <pdflatex|lualatex> "<Klassenoptionen>" [weitere latexmk-Argumente]
 #   Leere Klassenoptionen ("") übernehmen die Optionen aus main.tex.
 #   z. B. scripts/build-variant.sh en-master lualatex "lang=en, type=masterarbeit, sperrvermerk=true"
+#   PDFA=1 scripts/build-variant.sh pdfa lualatex ""   aktiviert die Zeile \DocumentMetadata in main.tex (PDF/A)
 #
 # Ergebnis: build/<name>/main.pdf. Der Exit-Code ist ungleich 0 bei LaTeX-Fehlern sowie bei undefinierten Verweisen oder Zitaten.
 set -euo pipefail
@@ -15,6 +16,12 @@ rm -rf "$dir"; mkdir -p "$dir"
 
 # Nur die Dateien der Vorlage kopieren (wie im Release-Zip), keine Build-Artefakte
 (cd "$root" && git -c safe.directory="$root" ls-files -co --exclude-standard -- . ':!build' ':!.github' ':!scripts' | tar cf - -T -) | tar xf - -C "$dir"
+
+# PDFA=1: die auskommentierte Zeile \DocumentMetadata{pdfstandard=...} in main.tex aktivieren
+if [ "${PDFA:-0}" = 1 ]; then
+  perl -pi -e 's/^% (\\DocumentMetadata\{)/$1/' "$dir/main.tex"
+  grep -q '^\\DocumentMetadata{' "$dir/main.tex" || { echo "Zeile \\DocumentMetadata nicht gefunden" >&2; exit 2; }
+fi
 
 # Leere Optionen ("") lassen main.tex unverändert
 if [ -n "$options" ]; then
