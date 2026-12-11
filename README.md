@@ -1,6 +1,6 @@
 # LaTeX-Vorlage für wissenschaftliche Arbeiten an der DHBW
 
-Vorlage für Projektarbeiten, Studienarbeiten, Bachelor- und Masterarbeiten an der Dualen Hochschule Baden-Württemberg. Sie läuft auf Overleaf und lokal, mit LuaLaTeX (Standard) oder pdfLaTeX, auf Deutsch und Englisch.
+Vorlage für Projektarbeiten, Studienarbeiten, Bachelor- und Masterarbeiten an der Dualen Hochschule Baden-Württemberg. Sie läuft auf Overleaf und lokal, mit LuaLaTeX (Standard) oder pdfLaTeX, auf Deutsch und Englisch. Wer lieber in Markdown schreibt, nimmt die [Markdown-Variante](#markdown-variante).
 
 > **Die Vorlage ist ein Muster, keine offizielle Vorgabe der DHBW.** Maßgeblich sind die Richtlinien eures Studiengangs und die Absprachen mit eurer Betreuung. Lest vor dem Einsatz den Abschnitt [Vor Verwendung prüfen](#vor-verwendung-prüfen).
 
@@ -10,12 +10,12 @@ Vorlage für Projektarbeiten, Studienarbeiten, Bachelor- und Masterarbeiten an d
 
 ### Overleaf
 
-1. Ladet die Datei `dhbw-thesis-<version>.zip` aus den [Releases](https://github.com/pfisterer/DHBW_LaTeX_Template/releases) herunter (oder wählt die Vorlage in der Vorlagengalerie eurer Overleaf-Instanz, sofern dort angeboten).
+1. Ladet die Datei `dhbw-thesis-<version>.zip` aus dem [neuesten Release](https://github.com/pfisterer/DHBW_LaTeX_Template/releases/latest) herunter (oder wählt die Vorlage in der Vorlagengalerie eurer Overleaf-Instanz, sofern dort angeboten; die Galerie übernimmt jede Nacht das neueste Release).
 2. In Overleaf: *Neues Projekt* → *Projekt hochladen* → Zip-Datei auswählen.
 3. Im Menü (oben links) unter *Compiler* auf *LuaLaTeX* stellen. Ein hochgeladenes Zip startet auf Overleaf immer mit dem voreingestellten Compiler (meist pdfLaTeX); `latexmkrc` und Kommentare wie `% !TEX program` ändern daran nichts. Mit pdfLaTeX funktioniert die Vorlage auch.
 4. Kompilieren. Overleaf erkennt `main.tex` als Hauptdatei und führt `biber` automatisch aus.
 
-Aus der Vorlagengalerie eurer Overleaf-Instanz erstellte Projekte sind bereits auf LuaLaTeX eingestellt.
+Projekte aus der Vorlagengalerie übernehmen den Compiler, der dort für die Vorlage hinterlegt ist (vorgesehen: LuaLaTeX); prüft ihn trotzdem kurz im Menü.
 
 ### Lokal
 
@@ -105,9 +105,19 @@ Dafür nutzt die Vorlage das LaTeX-Paket [markdown](https://ctan.org/pkg/markdow
 - **pdfLaTeX:** braucht Shell-Escape (`latexmk -shell-escape`). Auf Overleaf ist Shell-Escape aktiv; lokal ohne Shell-Escape überspringt die Vorlage mit `markdown=auto` die Markdown-Dateien und schreibt eine Warnung ins Log.
 - Wer eigene Kapitel in Markdown schreibt, setzt `markdown=true`: Dann bricht das Kompilieren mit einer klaren Meldung ab, statt das Kapitel stillschweigend wegzulassen.
 
-Unterstützt werden u. a. Überschriften (`#` = Kapitel), Hervorhebungen, Listen, Pandoc-Zitate (`[@ME12, S. 18]`), Fußnoten (`^[...]`), Tabellen mit Beschriftung (Pipe-Tabellen), Codeblöcke mit Sprachangabe (gesetzt mit `listings`), Bilder und Überschriften-Kennungen (`{#sec:id}`) als Verweisziele. Einzelne LaTeX-Befehle bettet ihr als Rohtext ein: `` `\ac{DHBW}`{=latex} ``.
+Unterstützt werden u. a. Überschriften (`#` = Kapitel), Hervorhebungen, Listen, Pandoc-Zitate (`[@ME12, S. 18]`), Fußnoten (`^[...]`), Tabellen mit Beschriftung (Pipe-Tabellen), Codeblöcke mit Sprachangabe (gesetzt mit `listings`), Bilder (mit Titel `![Text](bild.pdf "Beschriftung")` als Abbildung mit Beschriftung im Abbildungsverzeichnis) und Überschriften-Kennungen (`{#sec:id}`) als Verweisziele. Einzelne LaTeX-Befehle bettet ihr als Rohtext ein: `` `\ac{DHBW}`{=latex} ``.
 
-**Grenzen:** Abbildungen und Tabellen lassen sich aus Markdown nicht frei platzieren und nicht mit eigenem Label versehen; nummerierte Formeln, Algorithmen und Abkürzungen gehen nur über eingebettetes LaTeX; Fehlermeldungen verweisen auf erzeugte Zwischendateien statt auf die `.md`-Datei. Für solche Inhalte schreibt ihr das Kapitel besser in LaTeX. Markdown- und LaTeX-Kapitel lassen sich beliebig mischen.
+**Grenzen:** Abbildungen und Tabellen lassen sich aus Markdown nicht frei platzieren; Listen werden immer mit normalem Abstand gesetzt; nummerierte Formeln, Algorithmen und Abkürzungen gehen nur über eingebettetes LaTeX; Fehlermeldungen verweisen auf erzeugte Zwischendateien statt auf die `.md`-Datei. Für solche Inhalte schreibt ihr das Kapitel besser in LaTeX. Markdown- und LaTeX-Kapitel lassen sich beliebig mischen.
+
+## Markdown-Variante
+
+Für alle, die ganz in Markdown schreiben möchten, gibt es eine zweite, minimale Vorlage: `dhbw-markdown-<version>.zip` im [neuesten Release](https://github.com/pfisterer/DHBW_LaTeX_Template/releases/latest), im Repository im Ordner `starter-markdown/`. Kapitel und Kurzfassung sind `.md`-Dateien, Titelseite, Erklärung und Verzeichnisse kommen aus derselben Klasse `dhbw-thesis.cls`. Sie kompiliert mit LuaLaTeX ohne Shell-Escape (auf Overleaf: *Compiler* auf *LuaLaTeX* stellen; mit pdfLaTeX geht es dort dank Shell-Escape ebenfalls). Eine Anleitung liegt als `README.md` im Zip.
+
+Im Repository enthält `starter-markdown/` nur die eigenen Dateien der Variante; Klasse, `lang/`, `images/`, `metadata.tex`, `bibliography.bib`, `latexmkrc`, `LICENSE` und `NOTICE` fügt `scripts/make-release-zip.sh` aus dem Wurzelverzeichnis hinzu. Lokal baut und prüft ihr sie so:
+
+```sh
+scripts/make-release-zip.sh dev && scripts/check-zip.sh dist/dhbw-markdown-dev.zip dist/dhbw-markdown-dev.pdf
+```
 
 ## PDF/A (optional)
 
@@ -155,19 +165,32 @@ Die folgenden Punkte regeln die Richtlinien der DHBW bzw. eures Studiengangs. Di
 
 ## Version, Lizenz, Mitwirkende
 
-Änderungen stehen in [CHANGELOG.md](CHANGELOG.md). Die Vorlage steht unter der [Apache License 2.0](LICENSE); Autoren und Mitwirkende stehen in [NOTICE](NOTICE). Das DHBW-Logo ist davon ausgenommen. Die frühere LyX-Variante und die Lehrmaterialien als PDF sind in Version 1.x bzw. in der Git-Historie enthalten.
+Änderungen stehen in [CHANGELOG.md](CHANGELOG.md). Die Vorlage steht unter der [Apache License 2.0](LICENSE); Autoren und Mitwirkende stehen in [NOTICE](NOTICE). Das DHBW-Logo ist davon ausgenommen. Die frühere LyX-Variante steht in Version 1.x bzw. in der Git-Historie.
 
-Fehler und Verbesserungsvorschläge nehmen wir gern als Issue oder Pull Request entgegen. Jede Änderung wird per GitHub Actions in allen Varianten (de/en, pdfLaTeX/LuaLaTeX, alle Arten der Arbeit, mit und ohne Sperrvermerk) kompiliert; lokal geht das mit Docker:
+Fehler und Verbesserungsvorschläge nehmen wir gern als Issue oder Pull Request entgegen. Jede Änderung wird per GitHub Actions in allen Varianten kompiliert (de/en, LuaLaTeX/pdfLaTeX, alle Arten der Arbeit, mit und ohne Sperrvermerk, Markdown, PDF/A mit Prüfung durch veraPDF); dazu werden beide Release-Zips frisch entpackt gebaut. Lokal geht das mit Docker:
 
 ```sh
-docker run --rm -v "$PWD":/repo -w /repo texlive/texlive:TL2025-historic scripts/build-matrix.sh pdflatex de
+docker run --rm -v "$PWD":/repo -w /repo texlive/texlive:TL2025-historic scripts/build-matrix.sh lualatex de
 ```
+
+### Releases
+
+Ein Tag `v*` (z. B. `v2.0.0`) erzeugt per GitHub Actions ein veröffentlichtes Release (kein Entwurf) mit vier Dateien. Die Namen bleiben in diesem Schema, damit automatische Abholer (z. B. die nächtliche Übernahme in die Overleaf-Vorlagengalerie über `/releases/latest`) sie finden; jedes Muster trifft genau eine Datei:
+
+| Datei | Inhalt | Muster |
+|---|---|---|
+| `dhbw-thesis-<tag>.zip` | LaTeX-Vorlage, Overleaf-fertig | `^dhbw-thesis-.*\.zip$` |
+| `dhbw-thesis-<tag>.pdf` | daraus erzeugtes Beispiel-PDF | `^dhbw-thesis-.*\.pdf$` |
+| `dhbw-markdown-<tag>.zip` | Markdown-Variante, Overleaf-fertig | `^dhbw-markdown-.*\.zip$` |
+| `dhbw-markdown-<tag>.pdf` | daraus erzeugtes Beispiel-PDF | `^dhbw-markdown-.*\.pdf$` |
 
 ## English
 
 LaTeX template for project reports, student research projects, bachelor and master theses at the Baden-Wuerttemberg Cooperative State University (DHBW). It is a sample, not an official DHBW template: check the items listed under *Vor Verwendung prüfen* (declaration wording incl. AI tools, restriction notice, title page, logo, margins, font, line spacing, citation style, order of parts) against your programme's rules.
 
-- **Overleaf:** download `dhbw-thesis-<version>.zip` from the releases, then *New Project → Upload Project*. `main.tex` is the main file.
+- **Overleaf:** download `dhbw-thesis-<version>.zip` from the latest release, then *New Project → Upload Project*. `main.tex` is the main file. The Overleaf template gallery picks up the latest release every night.
+- **Markdown variant:** `dhbw-markdown-<version>.zip` is a minimal template with chapters in Markdown (LuaLaTeX, no shell escape), using the same class; source in `starter-markdown/`.
+- **Release assets:** `dhbw-thesis-<tag>.zip`, `dhbw-thesis-<tag>.pdf`, `dhbw-markdown-<tag>.zip`, `dhbw-markdown-<tag>.pdf`.
 - **Engine:** LuaLaTeX is the default (`latexmk`); pdfLaTeX works too (`latexmk -pdf`). On Overleaf, set *Menu → Compiler → LuaLaTeX* after uploading the zip; uploads always start with the instance's default compiler.
 - **Local:** `latexmk`; requires `biber`.
 - **Edit:** `metadata.tex` (title page data via `\dhbwset{...}`), `chapters/`, `bibliography.bib`, `frontmatter/`. With `lang=en` the example chapters, abstract, acknowledgements, abbreviations and appendix are taken from the `en/` subfolders (`\input{chapters/\dhbwlang/...}`). Class options in the `\documentclass` line of `main.tex`: `lang=de|en`, `type=projektarbeit|studienarbeit|bachelorarbeit|masterarbeit`, `sperrvermerk=true|false`, `font=sans|serif`, `citestyle=...`, `autocite=inline|footnote`, `markdown=auto|true|false`, `index=true|false`.
